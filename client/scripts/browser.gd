@@ -18,6 +18,7 @@ var shown: Array = []
 var _pressing := false
 var _dragged := false
 var _press_y := 0.0
+var _press_pos := Vector2.ZERO
 var _scroll_from := 0.0
 var _velocity := 0.0
 var _last_y := 0.0
@@ -98,13 +99,15 @@ func _list_input(ev: InputEvent) -> void:
 			_dragged = absf(_velocity) > 200.0   # a touch that stops a fling is not a tap
 			_velocity = 0.0
 			_press_y = mb.position.y
+			_press_pos = mb.position
 			_last_y = mb.position.y
 			_last_t = Time.get_ticks_msec()
 			_scroll_from = sb.value
 		elif _pressing:
 			_pressing = false
 			if not _dragged:
-				var i := items.get_item_at_position(mb.position, true)
+				# the press position: Android's touch -> mouse release can report another point
+				var i := items.get_item_at_position(_press_pos, true)
 				if i >= 0:
 					_open(i)
 		items.accept_event()
