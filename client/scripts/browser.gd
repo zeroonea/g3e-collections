@@ -14,6 +14,16 @@ var status: Label
 var bar: ProgressBar
 var bar_label: Label
 var shown: Array = []
+# touch: drag scrolls the list (with a fling), a tap (press + release without a drag) opens the effect
+var _pressing := false
+var _dragged := false
+var _press_y := 0.0
+var _scroll_from := 0.0
+var _velocity := 0.0
+var _last_y := 0.0
+var _last_t := 0
+const DRAG_PX := 12.0
+const FLING_DECAY := 4.0
 
 const CHECKS := ["any check", "ok", "degraded", "broken", "not checked"]
 
@@ -66,8 +76,7 @@ func _ready() -> void:
 	items = ItemList.new()
 	items.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	items.add_theme_constant_override("v_separation", 14)
-	items.item_activated.connect(_open)
-	items.item_clicked.connect(func(i: int, _p: Vector2, _b: int) -> void: _open(i))
+	items.gui_input.connect(_list_input)
 	col.add_child(items)
 	status = Label.new()
 	status.add_theme_color_override("font_color", Color(0.7, 0.74, 0.8))
@@ -76,6 +85,53 @@ func _ready() -> void:
 	G3EData.status.connect(func(s: String) -> void: status.text = s)
 	G3EData.progress.connect(_on_progress)
 	G3EData.loaded.connect(_on_loaded)
+
+
+## Left button / touch on the list: drag = scroll, tap = open. The list's own press handling is skipped (it opened
+## the effect on touch down, so a list could not be scrolled by finger). Wheel events pass through.
+func _list_input(ev: InputEvent) -> void:
+	var sb := items.get_v_scroll_bar()
+	var mb := ev as InputEventMouseButton
+	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed:
+			_pressing = true
+			_dragged = absf(_velocity) > 200.0   # a touch that stops a fling is not a tap
+			_velocity = 0.0
+			_press_y = mb.position.y
+			_last_y = mb.position.y
+			_last_t = Time.get_ticks_msec()
+			_scroll_from = sb.value
+		elif _pressing:
+			_pressing = false
+			if not _dragged:
+				var i := items.get_item_at_position(mb.position, true)
+				if i >= 0:
+					_open(i)
+		items.accept_event()
+		return
+	var mm := ev as InputEventMouseMotion
+	if mm and _pressing:
+		var dy := mm.position.y - _press_y
+		if not _dragged and absf(dy) > DRAG_PX:
+			_dragged = true
+		if _dragged:
+			sb.value = _scroll_from - dy
+			var now := Time.get_ticks_msec()
+			var dt := maxf(float(now - _last_t), 1.0) / 1000.0
+			_velocity = lerpf(_velocity, -(mm.position.y - _last_y) / dt, 0.5)
+			_last_y = mm.position.y
+			_last_t = now
+		items.accept_event()
+
+
+func _process(delta: float) -> void:
+	if _pressing or absf(_velocity) < 20.0:
+		return
+	var sb := items.get_v_scroll_bar()
+	sb.value += _velocity * delta
+	_velocity *= exp(-FLING_DECAY * delta)
+	if sb.value <= sb.min_value or sb.value >= sb.max_value - sb.page:
+		_velocity = 0.0
 
 
 func _pick(parent: Control, w: int) -> OptionButton:
