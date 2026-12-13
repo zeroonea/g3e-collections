@@ -9,22 +9,12 @@ var pack_pick: OptionButton
 var kind_pick: OptionButton
 var check_pick: OptionButton
 var search: LineEdit
-var items: ItemList
+var scroll: ScrollContainer
+var items: VBoxContainer
 var status: Label
 var bar: ProgressBar
 var bar_label: Label
 var shown: Array = []
-# touch: drag scrolls the list (with a fling), a tap (press + release without a drag) opens the effect
-var _pressing := false
-var _dragged := false
-var _press_y := 0.0
-var _press_pos := Vector2.ZERO
-var _scroll_from := 0.0
-var _velocity := 0.0
-var _last_y := 0.0
-var _last_t := 0
-const DRAG_PX := 12.0
-const FLING_DECAY := 4.0
 
 const CHECKS := ["any check", "ok", "degraded", "broken", "not checked"]
 
@@ -74,11 +64,17 @@ func _ready() -> void:
 	bar_label.custom_minimum_size = Vector2(360, 0)
 	prog.add_child(bar_label)
 	prog.visible = false
-	items = ItemList.new()
-	items.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	items.add_theme_constant_override("v_separation", 14)
-	items.gui_input.connect(_list_input)
-	col.add_child(items)
+	# a ScrollContainer of flat buttons: drag scrolls by finger (its children PASS the touch to it, GOE's UIKit
+	# touch_scroll rule), a tap without a drag presses the row
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.scroll_deadzone = 8
+	col.add_child(scroll)
+	items = VBoxContainer.new()
+	items.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	items.add_theme_constant_override("separation", 0)
+	scroll.add_child(items)
 	status = Label.new()
 	status.add_theme_color_override("font_color", Color(0.7, 0.74, 0.8))
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -86,55 +82,6 @@ func _ready() -> void:
 	G3EData.status.connect(func(s: String) -> void: status.text = s)
 	G3EData.progress.connect(_on_progress)
 	G3EData.loaded.connect(_on_loaded)
-
-
-## Left button / touch on the list: drag = scroll, tap = open. The list's own press handling is skipped (it opened
-## the effect on touch down, so a list could not be scrolled by finger). Wheel events pass through.
-func _list_input(ev: InputEvent) -> void:
-	var sb := items.get_v_scroll_bar()
-	var mb := ev as InputEventMouseButton
-	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
-		if mb.pressed:
-			_pressing = true
-			_dragged = absf(_velocity) > 200.0   # a touch that stops a fling is not a tap
-			_velocity = 0.0
-			_press_y = mb.position.y
-			_press_pos = mb.position
-			_last_y = mb.position.y
-			_last_t = Time.get_ticks_msec()
-			_scroll_from = sb.value
-		elif _pressing:
-			_pressing = false
-			if not _dragged:
-				# the press position: Android's touch -> mouse release can report another point
-				var i := items.get_item_at_position(_press_pos, true)
-				if i >= 0:
-					_open(i)
-		items.accept_event()
-		return
-	var mm := ev as InputEventMouseMotion
-	if mm and _pressing:
-		var dy := mm.position.y - _press_y
-		if not _dragged and absf(dy) > DRAG_PX:
-			_dragged = true
-		if _dragged:
-			sb.value = _scroll_from - dy
-			var now := Time.get_ticks_msec()
-			var dt := maxf(float(now - _last_t), 1.0) / 1000.0
-			_velocity = lerpf(_velocity, -(mm.position.y - _last_y) / dt, 0.5)
-			_last_y = mm.position.y
-			_last_t = now
-		items.accept_event()
-
-
-func _process(delta: float) -> void:
-	if _pressing or absf(_velocity) < 20.0:
-		return
-	var sb := items.get_v_scroll_bar()
-	sb.value += _velocity * delta
-	_velocity *= exp(-FLING_DECAY * delta)
-	if sb.value <= sb.min_value or sb.value >= sb.max_value - sb.page:
-		_velocity = 0.0
 
 
 func _pick(parent: Control, w: int) -> OptionButton:
@@ -195,7 +142,8 @@ func _fill_packs() -> void:
 
 
 func refresh() -> void:
-	items.clear()
+	for c in items.get_children():
+		c.queue_free()
 	shown.clear()
 	var src := _selected_source()
 	var pack := "" if pack_pick.selected <= 0 else str(pack_pick.get_item_metadata(pack_pick.selected))
@@ -215,13 +163,24 @@ func refresh() -> void:
 			continue
 		if q != "" and str(e["id"]).to_lower().find(q) < 0 and str(e.get("author", "")).to_lower().find(q) < 0:
 			continue
-		shown.append(e)
-		items.add_item("%s      %s · %s · %s" % [str(e["id"]).split(".", true, 1)[1], e.get("author", ""),
-			G3EData.kind_label(str(e.get("kind", "other"))), c])
+		var row := Button.new()
+		row.flat = true
+		row.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		row.custom_minimum_size = Vector2(0, 46)
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.focus_mode = Control.FOCUS_NONE
+		row.text = "%s      %s · %s · %s" % [str(e["id"]).split(".", true, 1)[1], e.get("author", ""),
+			G3EData.kind_label(str(e.get("kind", "other"))), c]
+		var fg := Color(0.82, 0.84, 0.88)
 		if c == "broken":
-			items.set_item_custom_fg_color(items.item_count - 1, Color(1.0, 0.5, 0.45))
+			fg = Color(1.0, 0.5, 0.45)
 		elif c == "degraded":
-			items.set_item_custom_fg_color(items.item_count - 1, Color(1.0, 0.8, 0.45))
+			fg = Color(1.0, 0.8, 0.45)
+		for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			row.add_theme_color_override(k, fg)
+		row.pressed.connect(_open.bind(shown.size()))
+		shown.append(e)
+		items.add_child(row)
 
 
 func _open(i: int) -> void:
