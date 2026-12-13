@@ -1,14 +1,18 @@
 extends Control
-## The effect list: filter by source, kind and renderer check, search, tap one to view it.
+## The effect list: filter by author / source, pack, kind and renderer check, search, tap one to view it.
+## A progress bar shows downloads (index + packs from GitHub).
 
 signal open(list: Array, index: int)
 
 var src_pick: OptionButton
+var pack_pick: OptionButton
 var kind_pick: OptionButton
 var check_pick: OptionButton
 var search: LineEdit
 var items: ItemList
 var status: Label
+var bar: ProgressBar
+var bar_label: Label
 var shown: Array = []
 
 const CHECKS := ["any check", "ok", "degraded", "broken", "not checked"]
@@ -25,19 +29,22 @@ func _ready() -> void:
 	add_child(col)
 	var head := HFlowContainer.new()
 	head.add_theme_constant_override("h_separation", 10)
+	head.add_theme_constant_override("v_separation", 6)
 	col.add_child(head)
 	var t := Label.new()
 	t.text = "g3e effects"
 	t.add_theme_font_size_override("font_size", 28)
 	head.add_child(t)
-	src_pick = _pick(head)
-	kind_pick = _pick(head)
-	check_pick = _pick(head)
+	src_pick = _pick(head, 230)
+	src_pick.item_selected.connect(func(_i: int) -> void: _fill_packs())
+	pack_pick = _pick(head, 230)
+	kind_pick = _pick(head, 200)
+	check_pick = _pick(head, 150)
 	for c in CHECKS:
 		check_pick.add_item(c)
 	search = LineEdit.new()
 	search.placeholder_text = "search"
-	search.custom_minimum_size = Vector2(220, 52)
+	search.custom_minimum_size = Vector2(200, 52)
 	search.text_changed.connect(func(_t: String) -> void: refresh())
 	head.add_child(search)
 	var reload := Button.new()
@@ -45,6 +52,17 @@ func _ready() -> void:
 	reload.custom_minimum_size = Vector2(0, 52)
 	reload.pressed.connect(func() -> void: G3EData.load_all(true))
 	head.add_child(reload)
+	var prog := HBoxContainer.new()
+	col.add_child(prog)
+	bar = ProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 26)
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.show_percentage = false
+	prog.add_child(bar)
+	bar_label = Label.new()
+	bar_label.custom_minimum_size = Vector2(360, 0)
+	prog.add_child(bar_label)
+	prog.visible = false
 	items = ItemList.new()
 	items.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	items.add_theme_constant_override("v_separation", 14)
@@ -56,22 +74,36 @@ func _ready() -> void:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(status)
 	G3EData.status.connect(func(s: String) -> void: status.text = s)
+	G3EData.progress.connect(_on_progress)
 	G3EData.loaded.connect(_on_loaded)
 
 
-func _pick(parent: Control) -> OptionButton:
+func _pick(parent: Control, w: int) -> OptionButton:
 	var o := OptionButton.new()
-	o.custom_minimum_size = Vector2(180, 52)
+	o.custom_minimum_size = Vector2(w, 52)
+	o.clip_text = true
 	o.item_selected.connect(func(_i: int) -> void: refresh())
 	parent.add_child(o)
 	return o
 
 
+func _on_progress(label: String, done: int, total: int) -> void:
+	var prog := bar.get_parent() as Control
+	var finished := total > 0 and done >= total
+	prog.visible = not finished
+	bar.max_value = maxf(float(total), 1.0)
+	bar.value = float(done) if total > 0 else 0.0
+	bar_label.text = "  %s  %s%s" % [label, String.humanize_size(done),
+		(" / " + String.humanize_size(total)) if total > 0 else ""]
+
+
 func _on_loaded() -> void:
+	(bar.get_parent() as Control).visible = false
 	src_pick.clear()
-	src_pick.add_item("all sources")
+	src_pick.add_item("all authors / sources")
 	for s in G3EData.sources:
-		src_pick.add_item(s)
+		src_pick.add_item("%s (%s) · %d" % [s["author"], s["id"], s["effects"]])
+		src_pick.set_item_metadata(src_pick.item_count - 1, s["id"])
 	kind_pick.clear()
 	kind_pick.add_item("all kinds")
 	var present := {}
@@ -81,13 +113,33 @@ func _on_loaded() -> void:
 		if present.has(k):
 			kind_pick.add_item(G3EData.kind_label(k))
 			kind_pick.set_item_metadata(kind_pick.item_count - 1, k)
+	_fill_packs()
+
+
+func _selected_source() -> String:
+	return "" if src_pick.selected <= 0 else str(src_pick.get_item_metadata(src_pick.selected))
+
+
+## Packs of the chosen source (every source's packs when none is chosen).
+func _fill_packs() -> void:
+	var src := _selected_source()
+	pack_pick.clear()
+	pack_pick.add_item("all packs")
+	var seen := {}
+	for e in G3EData.effects:
+		var key := "%s/%s" % [e["source"], e["pack"]]
+		if (src == "" or e["source"] == src) and not seen.has(key):
+			seen[key] = true
+			pack_pick.add_item(str(e["pack"]) if src != "" else key)
+			pack_pick.set_item_metadata(pack_pick.item_count - 1, key)
 	refresh()
 
 
 func refresh() -> void:
 	items.clear()
 	shown.clear()
-	var src := "" if src_pick.selected <= 0 else src_pick.get_item_text(src_pick.selected)
+	var src := _selected_source()
+	var pack := "" if pack_pick.selected <= 0 else str(pack_pick.get_item_metadata(pack_pick.selected))
 	var kind := "" if kind_pick.selected <= 0 else str(kind_pick.get_item_metadata(kind_pick.selected))
 	var check: String = "" if check_pick.selected <= 0 else CHECKS[check_pick.selected]
 	var q := search.text.strip_edges().to_lower()
@@ -96,14 +148,17 @@ func refresh() -> void:
 		var c := str(v.get("compat", "not checked"))
 		if src != "" and e.get("source") != src:
 			continue
+		if pack != "" and "%s/%s" % [e["source"], e["pack"]] != pack:
+			continue
 		if kind != "" and e.get("kind") != kind:
 			continue
 		if check != "" and c != check:
 			continue
-		if q != "" and str(e["id"]).to_lower().find(q) < 0:
+		if q != "" and str(e["id"]).to_lower().find(q) < 0 and str(e.get("author", "")).to_lower().find(q) < 0:
 			continue
 		shown.append(e)
-		items.add_item("%s      %s · %s" % [str(e["id"]).split(".", true, 1)[1], G3EData.kind_label(str(e.get("kind", "other"))), c])
+		items.add_item("%s      %s · %s · %s" % [str(e["id"]).split(".", true, 1)[1], e.get("author", ""),
+			G3EData.kind_label(str(e.get("kind", "other"))), c])
 		if c == "broken":
 			items.set_item_custom_fg_color(items.item_count - 1, Color(1.0, 0.5, 0.45))
 		elif c == "degraded":

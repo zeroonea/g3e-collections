@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3]
-
-[ext_resource type="Texture2D" path="res://g3e/binbun3d/godot_water_shader/duck/texture.png" id="1_npp0m"]
-
-[resource]
-diffuse_mode = 3
-specular_mode = 1
-albedo_texture = ExtResource("1_npp0m")
-rim = 0.84

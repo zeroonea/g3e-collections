@@ -3,6 +3,8 @@ extends Node3D
 ## stage; a stage only knows the effect through the g3e driver (play / stop / loop / bounds), never its vendor API.
 ## Subclasses override build() (props), begin() (first spawn) and tick() (motion, replays); actions() adds buttons.
 
+signal camera_changed  # focus() / view_distance() changed (distance, path height)
+
 const Driver := preload("res://runtime/g3e_driver.gd")
 ## Facing choices for the effect's "forward" (its axis that points along the motion / attack); 0 = auto.
 const AXES := [Vector3.ZERO, Vector3.FORWARD, Vector3.BACK, Vector3.RIGHT, Vector3.LEFT, Vector3.UP, Vector3.DOWN]
@@ -25,8 +27,21 @@ func start(e: Dictionary, ps: PackedScene, p: Dictionary) -> void:
 	entry = e
 	scene = ps
 	params = p
+	_measure()
 	build()
 	restart()
+
+
+## Bounds from a hidden throw-away instance, before anything is placed.
+func _measure() -> void:
+	var fx := scene.instantiate() as Node3D
+	Driver.prepare(fx, entry.get("driver", {}))
+	fx.visible = false
+	add_child(fx)
+	bounds = Driver.local_aabb(fx)
+	_measured = true
+	fx.free()
+
 
 
 func restart() -> void:
@@ -76,9 +91,10 @@ func duration() -> float:
 	return float(d) if d != null and float(d) > 0.0 else 1.0
 
 
-func spawn(parent: Node3D, pos: Vector3, dir := Vector3.ZERO, loop := false, other: PackedScene = null) -> Node3D:
+func spawn(parent: Node3D, pos: Vector3, dir := Vector3.ZERO, loop := false, other: PackedScene = null,
+		other_driver: Dictionary = {}) -> Node3D:
 	var fx := (other if other else scene).instantiate() as Node3D
-	Driver.prepare(fx)
+	Driver.prepare(fx, other_driver if other else entry.get("driver", {}))
 	parent.add_child(fx)
 	Driver.set_params(fx, params if other == null else {})
 	fx.position = pos
@@ -162,7 +178,7 @@ func stress(n: int) -> void:
 		add_child(holder)
 		holder.position = Vector3((i % cols - (cols - 1) / 2.0) * step, 1.0, -3.0 - float(i / cols) * step)
 		var fx := scene.instantiate() as Node3D
-		Driver.prepare(fx)
+		Driver.prepare(fx, entry.get("driver", {}))
 		holder.add_child(fx)
 		Driver.set_params(fx, params)
 		place(fx, Vector3.ZERO)

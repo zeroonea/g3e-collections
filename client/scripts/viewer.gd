@@ -38,6 +38,7 @@ var info: Label
 var perf: Label
 var bar: HFlowContainer
 var _touches := {}
+var _pending := ""  # scene path loading on a worker thread
 var _pinch := 0.0
 
 
@@ -140,7 +141,30 @@ func _load() -> void:
 	var e := current()
 	if e.is_empty():
 		return
-	var ps := load(str(e["scene"])) as PackedScene
+	# scenes load on a worker thread; _process shows the progress and builds the stage when it is in
+	_pending = str(e["scene"])
+	ResourceLoader.load_threaded_request(_pending)
+	title.text = "%s   loading ..." % str(e["id"]).split(".", true, 1)[1]
+	info.text = ""
+	_buttons()
+
+
+func _poll_load() -> void:
+	var prog := []
+	var st := ResourceLoader.load_threaded_get_status(_pending, prog)
+	var e := current()
+	if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		title.text = "%s   loading %d %%" % [str(e["id"]).split(".", true, 1)[1], int(float(prog[0]) * 100.0)]
+		return
+	var path := _pending
+	_pending = ""
+	if st != ResourceLoader.THREAD_LOAD_LOADED or path != str(e.get("scene", "")):
+		title.text = "%s: scene failed to load" % e.get("id", "?")
+		return
+	_build(e, ResourceLoader.load_threaded_get(path) as PackedScene)
+
+
+func _build(e: Dictionary, ps: PackedScene) -> void:
 	var stage_name: String = G3EData.stage_of(e)
 	var script: Script = load(STAGES % stage_name) if ResourceLoader.exists(STAGES % stage_name) else load(STAGES % "free")
 	stage = Node3D.new()
@@ -149,17 +173,25 @@ func _load() -> void:
 	stage.set("fx_scale", SCALES[scale_i])
 	stage.set("axis", axis)
 	if "impact" in stage:
-		stage.set("impact", _impact_for(e))
+		var imp := _impact_for(e)
+		if not imp.is_empty():
+			stage.set("impact", load(str(imp["scene"])) as PackedScene)
+			stage.set("impact_driver", imp.get("driver", {}))
 	add_child(stage)
+	stage.connect("camera_changed", _frame)
 	if ps == null:
 		title.text = "%s: scene failed to load" % e["id"]
 		return
 	stage.call("start", e, ps, TINTS[tint_i][1])
+	# --actions=Path,Path,Distance presses stage buttons by label prefix, in order (automation / screenshots)
+	for want in G3EData.arg("actions").split(",", false):
+		for act in stage.call("actions"):
+			if str(act[0]).begins_with(want):
+				(act[1] as Callable).call()
+				break
 	if STRESS[stress_i] > 0:
 		stage.call("stress", STRESS[stress_i])
-	focus_at = stage.call("focus")
-	dist = stage.call("view_distance")
-	_place_cam()
+	_frame()
 	Engine.time_scale = 0.0 if paused else SPEEDS[speed_i]
 	_texts()
 	_buttons()
@@ -168,8 +200,14 @@ func _load() -> void:
 		h.event("g3e_show", {"id": e["id"], "stage": stage_name, "bounds": str(stage.get("bounds"))})
 
 
+func _frame() -> void:
+	focus_at = stage.call("focus")
+	dist = stage.call("view_distance")
+	_place_cam()
+
+
 ## A burst to land projectiles on: same pack first, then a hit / impact of the same source, then any burst.
-func _impact_for(e: Dictionary) -> PackedScene:
+func _impact_for(e: Dictionary) -> Dictionary:
 	var best: Dictionary = {}
 	var best_score := -1
 	for x in G3EData.effects:
@@ -185,7 +223,7 @@ func _impact_for(e: Dictionary) -> PackedScene:
 		if score > best_score:
 			best = x
 			best_score = score
-	return load(str(best["scene"])) as PackedScene if not best.is_empty() else null
+	return best
 
 
 func _texts() -> void:
@@ -197,7 +235,8 @@ func _texts() -> void:
 		bits.append("compat %s · %.1f draws/copy · %d tris/copy" % [v.get("compat", "?"), float(v.get("draws_per_fx", 0)),
 			int(v.get("prims_per_fx", 0))])
 	var d: Variant = e.get("duration")
-	bits.append("%s · %d layers · %d lights" % ["loop" if d == null else "%.1fs" % float(d), int(e.get("layers", 0)),
+	var timing := "%.1fs" % float(d) if d != null else ("loop" if e.get("loop", false) else "one shot")
+	bits.append("%s · %d layers · %d lights" % [timing, int(e.get("layers", 0)),
 		int(e.get("lights", 0))])
 	info.text = "\n".join(bits)
 
@@ -208,6 +247,8 @@ func _buttons() -> void:
 	_btn("◀ List", func() -> void: back.emit())
 	_btn("‹ Prev", func() -> void: _step(-1))
 	_btn("Next ›", func() -> void: _step(1))
+	if stage == null:  # still loading: only the way out
+		return
 	_btn("Replay", func() -> void: stage.call("restart"))
 	_btn("Play" if paused else "Pause", func() -> void:
 		paused = not paused
@@ -259,6 +300,8 @@ func _step(d: int) -> void:
 func _process(_dt: float) -> void:
 	if not visible:
 		return
+	if _pending != "":
+		_poll_load()
 	perf.text = "%d fps\n%d draw calls\n%s tris" % [Engine.get_frames_per_second(),
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 		String.humanize_size(int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))).trim_suffix("B")]

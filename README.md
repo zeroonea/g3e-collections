@@ -10,23 +10,25 @@ library with one catalogue, plus **g3e-client**, an Android / desktop app to vie
 | `library/project.godot` | the packer project CI exports the resource packs from |
 | `kinds.json` | effect KINDS (burst, projectile, beam, area, aura, ...) → the client STAGE that shows each, + the rules that classify effects |
 | `client/` | g3e-client (Godot 4.7) |
-| `ci/` | `build_packs.py` (packs + `index.json`), `engine/` (slim Android engine), `get_godot.sh` |
+| `ci/` | `build_packs.py` (packs + `index.json`), `engine/` (slim Android engine), `runner/mac-setup.sh`, `publish.sh` (rolling releases), `get_godot.sh` |
 
-## Releases
+## Releases (rolling only: no versioned copies, no build artifacts)
 
-* **`packs-latest`** (and `packs-<date>-<sha>`): `index.json` + `g3e-<source>-android.pck` / `-desktop.pck`. Built by
-  `.github/workflows/packs.yml` whenever `library/` or `kinds.json` changes. g3e-client downloads them, caches them by
-  sha256 and mounts them with `ProjectSettings.load_resource_pack`, so a new effect needs no new app.
-* **`client-v<n>`** (Latest) and **`client-latest`**: the g3e-client APKs, built by `.github/workflows/client.yml`
-  whenever `client/` changes.
-  * `g3e-client.apk` is arm64, for phones. `g3e-client-x86_64.apk` is for emulators.
-  * Install on Android (allow unknown sources). Every build is signed with the same key, so updates install over the
-    old app.
-  * Each APK carries g3e's **slim engine** (`ci/engine/`): Godot compiled from the build profile
+* **`packs-latest`**: `index.json` + `g3e-<source>-android.pck` / `-desktop.pck`.
+  * Rebuilt in place by `.github/workflows/packs.yml` whenever `library/` or `kinds.json` changes.
+  * g3e-client downloads the packs (with a progress bar), caches them by sha256 and mounts them with
+    `ProjectSettings.load_resource_pack`, so a new effect needs no new app.
+* **`client-latest`** (marked Latest): `g3e-client.apk` (arm64, phones) and `g3e-client-x86_64.apk` (emulators).
+  * Rebuilt in place by `.github/workflows/client.yml` whenever `client/` changes.
+  * Install it on Android (allow unknown sources). Every build is signed with the same key, so updates install over
+    the old app.
+  * Each APK carries g3e's **slim engine** (`ci/engine/`, GOE's approach): Godot compiled from the build profile
     `g3e_android.gdbuild`, without Vulkan, XR, navigation, 2D physics, video / audio codecs, unused image formats and
-    network modules, `optimize=size`, one CPU type per APK.
-  * The engine is kept as the release `engine-<version>-<hash>-<arch>` and is compiled again only when `ci/engine/`
-    changes.
+    network modules, `optimize=size`, one CPU type per APK. That takes the APK from 52 MB to 17 MB.
+* **Build agent:** the repo variable `G3E_RUNNER` picks the runner.
+  * `g3e-macos` is the Mac mini (`ci/runner/mac-setup.sh`, runner `g3e-mac-1`). It keeps Godot in `~/godot-dl` and
+    the slim engine in `~/g3e-ci/engine`, so the engine is compiled again only when `ci/engine/` changes.
+  * Unset means GitHub's ubuntu-24.04, which caches the engine as the release `engine-<version>-<hash>-<arch>`.
 
 ## What normalize does to a source
 
@@ -49,5 +51,7 @@ Effects are driven through one driver (`client/runtime/g3e_driver.gd`): `prepare
 | Source | Licence | From |
 |---|---|---|
 | `binbun3d`: 34 itch.io packs by **Binbun** (free tiers + free demos of paid packs) | CC0 (each pack's page / `license.txt`) | https://binbun3d.itch.io, support: https://bun3d.com |
+| `fcidade`: Toon VFX for Godot (free version: 3 effects) by **Francisco Cidade** | CC0 | https://fcidade.itch.io/toon-vfx-godot |
+| `squigglyfish`: Godot 4 Elemental Spells VFX + SFX free sampler (6 effects with sounds) by **SquigglyFish** | CC0 | https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler |
 
 Each effect keeps its source's licence. Credit the original authors where you can.

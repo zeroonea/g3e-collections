@@ -1,13 +1,14 @@
 name: g3e-client APK
 
-# Builds the g3e-client APKs when the client changes and publishes them as the release `client-v<build>` (marked
-# Latest) and the rolling `client-latest`:
+# Builds the g3e-client APKs when the client changes and puts them into the ONE rolling release `client-latest`
+# (marked Latest; no versioned copies, no artifacts):
 #   g3e-client.apk         arm64-v8a (phones)
 #   g3e-client-x86_64.apk  x86_64 (emulators, e.g. the device farm)
 # Each uses g3e's SLIM engine (ci/engine: Godot without Vulkan / XR / navigation / unused modules, optimize=size, one
-# CPU type per APK; the approach of GOE's tools/engine). The engine is kept as the release
-# `engine-<version>-<hash>-<arch>` and compiled only when ci/engine changes. Signed with the one release key
-# (secrets G3E_KEYSTORE_*), so a new APK installs over the old one.
+# CPU type per APK; GOE's tools/engine approach), compiled only when ci/engine changes: on the Mac it stays in
+# ~/g3e-ci/engine, on GitHub-hosted runners in the release engine-<version>-<hash>-<arch> (their only cache).
+# Runner: repo variable G3E_RUNNER (`g3e-macos` = the Mac mini, ci/runner/mac-setup.sh); unset = GitHub's ubuntu.
+# Signed with the one release key (secrets G3E_KEYSTORE_*), so a new APK installs over the old one.
 
 on:
   push:
@@ -16,6 +17,8 @@ on:
       - "client/**"
       - "ci/engine/**"
       - "ci/get_godot.sh"
+      - "ci/install_templates.sh"
+      - "ci/publish.sh"
       - ".github/workflows/client.yml"
   workflow_dispatch:
 
@@ -30,88 +33,56 @@ env:
   GODOT_VERSION: "4.7.2"
 
 jobs:
-  engine:
-    runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        arch: [arm64, x86_64]
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Cache Godot + templates
-        id: godot-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/godot-dl
-          key: godot-${{ env.GODOT_VERSION }}-g3e-v1
-
-      - name: Download Godot + templates
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: ci/get_godot.sh
-
-      - name: Install templates
-        run: |
-          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          mkdir -p "$dest" && cp ~/godot-dl/templates/* "$dest/"
-
-      - name: Slim engine (download, else compile + publish)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ARCH: ${{ matrix.arch }}
-        run: |
-          set -eu
-          key=$(python3 ci/engine/build.py --arch "$ARCH" --key)
-          echo "engine: $key"
-          if gh release download "$key" -p "android_release_${ARCH}.apk" -D build/engine --clobber; then
-            echo "downloaded $key"; exit 0
-          fi
-          python3 -m pip install --user scons
-          export ANDROID_HOME="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
-          python3 ci/engine/build.py --arch "$ARCH" --jobs "$(getconf _NPROCESSORS_ONLN)"
-          gh release create "$key" "build/engine/android_release_${ARCH}.apk" --prerelease --latest=false \
-            --target "$GITHUB_SHA" --title "Slim Godot engine $key" \
-            --notes "g3e-client's Android release export template for $ARCH (ci/engine/build.py + g3e_android.gdbuild). CI downloads it by name; not an app build." \
-            || gh release view "$key" > /dev/null
-          if [ "$GITHUB_REF" = refs/heads/main ]; then
-            for old in $(gh release list --limit 100 --json tagName -q '.[].tagName' | grep "^engine-.*-${ARCH}\$" | grep -vx "$key" || true); do
-              gh release delete "$old" --yes --cleanup-tag
-            done
-          fi
-
   apk:
-    needs: engine
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.G3E_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-java@v4
+        if: runner.environment == 'github-hosted'   # the Mac runner's .env sets JAVA_HOME (openjdk@17)
         with:
           distribution: temurin
           java-version: "17"
 
       - name: Cache Godot + templates
-        id: godot-cache
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v4
         with:
           path: ~/godot-dl
-          key: godot-${{ env.GODOT_VERSION }}-g3e-v1
+          key: godot-${{ env.GODOT_VERSION }}-g3e-${{ runner.os }}-v2
 
-      - name: Download Godot + templates
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: ci/get_godot.sh
-
-      - name: Install templates
+      - name: Godot + templates
         run: |
-          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          mkdir -p "$dest" && cp ~/godot-dl/templates/* "$dest/"
+          if [ "$(cat ~/godot-dl/templates/version.txt 2>/dev/null)" != "${GODOT_VERSION}.stable" ] || [ ! -x ~/godot-dl/godot ]; then
+            bash ci/get_godot.sh
+          fi
+          bash ci/install_templates.sh
 
       - name: Slim engines
         env:
           GH_TOKEN: ${{ github.token }}
+          HOSTED: ${{ runner.environment == 'github-hosted' }}
         run: |
           set -eu
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          keep="$HOME/g3e-ci/engine"; mkdir -p "$keep" build/engine
           for arch in arm64 x86_64; do
-            gh release download "$(python3 ci/engine/build.py --arch $arch --key)" -p "android_release_${arch}.apk" -D build/engine --clobber
+            key=$(python3 ci/engine/build.py --arch "$arch" --key)
+            out="build/engine/android_release_${arch}.apk"
+            if [ "$HOSTED" != true ] && [ -s "$keep/$key.apk" ]; then cp "$keep/$key.apk" "$out"; echo "kept $key"; continue; fi
+            if [ "$HOSTED" = true ] && gh release download "$key" -p "android_release_${arch}.apk" -D build/engine --clobber; then
+              echo "downloaded $key"; continue
+            fi
+            python3 -m SCons --version >/dev/null 2>&1 || python3 -m pip install --user scons
+            python3 ci/engine/build.py --arch "$arch" --work "$HOME/g3e-ci/godot" --jobs "$(getconf _NPROCESSORS_ONLN)"
+            cp "$HOME/g3e-ci/godot/android_release_${arch}.apk" "$out"
+            if [ "$HOSTED" = true ]; then
+              gh release create "$key" "$out" --prerelease --latest=false --target "$GITHUB_SHA" \
+                --title "Slim Godot engine $key" --notes "Build cache of GitHub-hosted runs (ci/engine). Not an app build." \
+                || gh release view "$key" > /dev/null
+            else
+              rm -f "$keep"/engine-*-"$arch".apk; cp "$out" "$keep/$key.apk"
+            fi
           done
           ls -l build/engine
 
@@ -124,34 +95,30 @@ jobs:
         run: |
           set -eu
           test -n "$KEYSTORE_B64" || { echo "G3E_KEYSTORE_B64 secret missing"; exit 1; }
-          printf '%s' "$KEYSTORE_B64" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           BUILD="$GITHUB_RUN_NUMBER"
           echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           cp client/export_presets.cfg "$RUNNER_TEMP/presets.orig"
-          mkdir -p dist
+          rm -rf dist && mkdir -p dist
           ~/godot-dl/godot --headless --path client --import
           for arch in arm64 x86_64; do
             cp "$RUNNER_TEMP/presets.orig" client/export_presets.cfg
             a64=false; x64=false; [ "$arch" = arm64 ] && a64=true || x64=true
-            sed -i "s/^version\/code=.*/version\/code=${BUILD}/; s/^version\/name=.*/version\/name=\"0.1.${BUILD}\"/; \
-              s#^custom_template/release=.*#custom_template/release=\"${GITHUB_WORKSPACE}/build/engine/android_release_${arch}.apk\"#; \
-              s/^architectures\/arm64-v8a=.*/architectures\/arm64-v8a=${a64}/; s/^architectures\/x86_64=.*/architectures\/x86_64=${x64}/" \
-              client/export_presets.cfg
+            sed -i.bak "s/^version\/code=.*/version\/code=${BUILD}/; s/^version\/name=.*/version\/name=\"0.1.${BUILD}\"/; s#^custom_template/release=.*#custom_template/release=\"${GITHUB_WORKSPACE}/build/engine/android_release_${arch}.apk\"#; s/^architectures\/arm64-v8a=.*/architectures\/arm64-v8a=${a64}/; s/^architectures\/x86_64=.*/architectures\/x86_64=${x64}/" client/export_presets.cfg
+            rm -f client/export_presets.cfg.bak
             name=g3e-client.apk; [ "$arch" = x86_64 ] && name=g3e-client-x86_64.apk
             ~/godot-dl/godot --headless --path client --export-release Android "../dist/$name"
             test -s "dist/$name"
             unzip -l "dist/$name" | grep libgodot_android.so
           done
+          cp "$RUNNER_TEMP/presets.orig" client/export_presets.cfg
           rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           ls -l dist
 
-      - name: Publish
+      - name: Publish to client-latest
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "client-v${BUILD}" dist/g3e-client.apk dist/g3e-client-x86_64.apk --latest --target "$GITHUB_SHA" \
-            --title "g3e-client v0.1.${BUILD}" \
-            --notes "Built from ${GITHUB_SHA::7}. Phones: g3e-client.apk (arm64). Emulators: g3e-client-x86_64.apk. Allow unknown sources; the app downloads the effect packs from the packs-latest release."
-          gh release delete client-latest --yes --cleanup-tag || true
-          gh release create client-latest dist/g3e-client.apk dist/g3e-client-x86_64.apk --prerelease --latest=false \
-            --target "$GITHUB_SHA" --title "g3e-client (latest build)" --notes "Rolling: same APKs as client-v${BUILD}."
+          bash ci/publish.sh client-latest "g3e-client v0.1.${BUILD}" \
+            "Built from ${GITHUB_SHA::7} (build ${BUILD}). Phones: g3e-client.apk (arm64). Emulators: g3e-client-x86_64.apk. Allow unknown sources; the app downloads the effect packs from the packs-latest release." \
+            --latest dist/g3e-client.apk dist/g3e-client-x86_64.apk

@@ -2,154 +2,196 @@
  "format": "g3e.catalog/1",
  "source": "binbun3d",
  "library_root": "res://g3e/binbun3d",
+ "author": "Binbun",
+ "url": "https://binbun3d.itch.io",
+ "title": "36 packs by Binbun",
  "defaults": {
   "cast_shadow": "off (baked)",
   "lights": "off (driver param light=true turns them on)"
  },
+ "driver": {
+  "mode": "generic"
+ },
  "packs": {
   "effects_collection_vol2": {
    "url": "https://binbun3d.itch.io/effects-collection-vol2",
-   "title": "Binbun Effects Collection Vol.2"
+   "title": "Binbun Effects Collection Vol.2",
+   "author": "Binbun"
   },
   "effects_collection_vol1": {
    "url": "https://binbun3d.itch.io/effects-collection-vol1",
-   "title": "Godot Effects Collection Vol. 1"
+   "title": "Godot Effects Collection Vol. 1",
+   "author": "Binbun"
   },
   "retro_runic_fx": {
    "url": "https://binbun3d.itch.io/retro-runic-fx",
-   "title": "Retro Runic FX - Godot 3D Effects"
+   "title": "Retro Runic FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "retro_magic_fx": {
    "url": "https://binbun3d.itch.io/retro-magic-fx",
-   "title": "Retro Magic FX - Godot 3D Effects"
+   "title": "Retro Magic FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "retro_flame_fx": {
    "url": "https://binbun3d.itch.io/retro-flame-fx",
-   "title": "Retro Flame FX - Godot 3D Effects"
+   "title": "Retro Flame FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "retro_digital_fx": {
    "url": "https://binbun3d.itch.io/retro-digital-fx",
-   "title": "Retro Digital FX - Godot 3D Effects"
+   "title": "Retro Digital FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "retro_battle_fx": {
    "url": "https://binbun3d.itch.io/retro-battle-fx",
-   "title": "Retro Battle FX - Godot 3D Effects"
+   "title": "Retro Battle FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "explosion_fx": {
    "url": "https://binbun3d.itch.io/explosion-fx",
-   "title": "Explosion FX - Godot 3D Effects"
+   "title": "Explosion FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "battle_fx": {
    "url": "https://binbun3d.itch.io/battle-fx",
-   "title": "Battle FX - Godot 3D Effects"
+   "title": "Battle FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "dark_magic_fx": {
    "url": "https://binbun3d.itch.io/dark-magic-fx",
-   "title": "Dark Magic FX - Godot 3D Effects"
+   "title": "Dark Magic FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "electric_fx": {
    "url": "https://binbun3d.itch.io/electric-fx",
-   "title": "Electric FX - Godot 3D Effects"
+   "title": "Electric FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "status_fx": {
    "url": "https://binbun3d.itch.io/status-fx",
-   "title": "Status FX - Godot 3D Effects"
+   "title": "Status FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "elemental_magic_fx": {
    "url": "https://binbun3d.itch.io/elemental-magic-fx",
-   "title": "Elemental Magic FX - Godot 3D Effects"
+   "title": "Elemental Magic FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "frosted_glass": {
    "url": "https://binbun3d.itch.io/frosted-glass",
-   "title": "Frosted Glass - Godot 3D Shader"
+   "title": "Frosted Glass - Godot 3D Shader",
+   "author": "Binbun"
   },
   "flame_fx": {
    "url": "https://binbun3d.itch.io/flame-fx",
-   "title": "Flame FX - Godot 3D Effects"
+   "title": "Flame FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "hit_fx": {
    "url": "https://binbun3d.itch.io/hit-fx",
-   "title": "Hit FX - Godot 3D Effects"
+   "title": "Hit FX - Godot 3D Effects",
+   "author": "Binbun"
   },
   "hologram_fx": {
    "url": "https://binbun3d.itch.io/hologram-fx",
-   "title": "Godot Hologram FX"
+   "title": "Godot Hologram FX",
+   "author": "Binbun"
   },
   "loot_vfx": {
    "url": "https://binbun3d.itch.io/loot-vfx",
-   "title": "Loot VFX - Godot 3D"
+   "title": "Loot VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_card_fx": {
    "url": "https://binbun3d.itch.io/godot-card-fx",
-   "title": "Godot Card FX"
+   "title": "Godot Card FX",
+   "author": "Binbun"
   },
   "beam_vfx": {
    "url": "https://binbun3d.itch.io/beam-vfx",
-   "title": "Beam VFX - Godot 3D"
+   "title": "Beam VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_portal_vfx": {
    "url": "https://binbun3d.itch.io/godot-portal-vfx",
-   "title": "Portal VFX - Godot 3D"
+   "title": "Portal VFX - Godot 3D",
+   "author": "Binbun"
   },
   "magic_orb_vfx": {
    "url": "https://binbun3d.itch.io/magic-orb-vfx",
-   "title": "Magic Orb VFX - Godot 3D"
+   "title": "Magic Orb VFX - Godot 3D",
+   "author": "Binbun"
   },
   "magic_area_vfx": {
    "url": "https://binbun3d.itch.io/magic-area-vfx",
-   "title": "Magic Area VFX - Godot 3D"
+   "title": "Magic Area VFX - Godot 3D",
+   "author": "Binbun"
   },
   "magic_projectiles_vfx": {
    "url": "https://binbun3d.itch.io/magic-projectiles-vfx",
-   "title": "Magic Projectiles VFX - Godot 3D"
+   "title": "Magic Projectiles VFX - Godot 3D",
+   "author": "Binbun"
   },
   "smoke_vfx": {
    "url": "https://binbun3d.itch.io/smoke-vfx",
-   "title": "Godot Smoke VFX"
+   "title": "Godot Smoke VFX",
+   "author": "Binbun"
   },
   "ice_vfx": {
    "url": "https://binbun3d.itch.io/ice-vfx",
-   "title": "Ice VFX - Godot 3D"
+   "title": "Ice VFX - Godot 3D",
+   "author": "Binbun"
   },
   "fluid_glass_ui": {
    "url": "https://binbun3d.itch.io/fluid-glass-ui",
-   "title": "Godot Fluid Glass UI"
+   "title": "Godot Fluid Glass UI",
+   "author": "Binbun"
   },
   "poison_vfx": {
    "url": "https://binbun3d.itch.io/poison-vfx",
-   "title": "Poison VFX - Godot 3D"
+   "title": "Poison VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_water_shader": {
    "url": "https://binbun3d.itch.io/godot-water-shader",
-   "title": "Godot Water"
+   "title": "Godot Water",
+   "author": "Binbun"
   },
   "muzzle_flash_vfx": {
    "url": "https://binbun3d.itch.io/muzzle-flash-vfx",
-   "title": "Muzzle Flash VFX - Godot 3D"
+   "title": "Muzzle Flash VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_grass": {
    "url": "https://binbun3d.itch.io/godot-grass",
-   "title": "Godot Grass Shader"
+   "title": "Godot Grass Shader",
+   "author": "Binbun"
   },
   "impact_vfx": {
    "url": "https://binbun3d.itch.io/impact-vfx",
-   "title": "Impact VFX - Godot 3D"
+   "title": "Impact VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_ultimate_toon_shader": {
    "url": "https://binbun3d.itch.io/godot-ultimate-toon-shader",
-   "title": "Godot Ultimate Toon Shader"
+   "title": "Godot Ultimate Toon Shader",
+   "author": "Binbun"
   },
   "godot_skies": {
    "url": "https://binbun3d.itch.io/godot-skies",
-   "title": "Godot Skies"
+   "title": "Godot Skies",
+   "author": "Binbun"
   },
   "fire": {
    "url": "https://binbun3d.itch.io/fire",
-   "title": "Fire VFX - Godot 3D"
+   "title": "Fire VFX - Godot 3D",
+   "author": "Binbun"
   },
   "godot_modular_transitions": {
    "url": "https://binbun3d.itch.io/godot-modular-transitions",
-   "title": "Godot Modular Transitions"
+   "title": "Godot Modular Transitions",
+   "author": "Binbun"
   }
  },
  "effects": [
@@ -175,7 +217,9 @@
     "count": 20
    },
    "kind": "cast",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.battle_fx.vfx_blank_claw",
@@ -199,7 +243,9 @@
     "count": 20
    },
    "kind": "melee",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.battle_fx.vfx_blank_shield_01",
@@ -223,7 +269,9 @@
     "count": 20
    },
    "kind": "aura",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.battle_fx.vfx_blank_slash",
@@ -247,7 +295,9 @@
     "count": 20
    },
    "kind": "melee",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.battle_fx.vfx_blank_swing",
@@ -271,14 +321,16 @@
     "count": 20
    },
    "kind": "melee",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.beam_vfx.base_beam_vfx",
    "scene": "res://g3e/binbun3d/beam_vfx/assets/BinbunVFX/beam_vfx/effects/base/base_beam_vfx.tscn",
    "pack": "beam_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 8,
    "lights": 0,
@@ -295,7 +347,9 @@
     "count": 20
    },
    "kind": "beam",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.dark_magic_fx.vfx_ball_evil_01",
@@ -319,7 +373,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.dark_magic_fx.vfx_evil_area_01",
@@ -343,7 +399,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.dark_magic_fx.vfx_evil_projectile_01",
@@ -367,7 +425,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.electric_fx.vfx_ball_lightning_01",
@@ -391,7 +451,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.electric_fx.vfx_zap_lightning_01",
@@ -415,7 +477,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.elemental_magic_fx.vfx_fire_area_01",
@@ -439,7 +503,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.elemental_magic_fx.vfx_fire_cast_01",
@@ -463,7 +529,9 @@
     "count": 20
    },
    "kind": "cast",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.elemental_magic_fx.vfx_fire_projectile_01",
@@ -487,7 +555,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.explosion_fx.vfx_air_explosion_01",
@@ -511,7 +581,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.explosion_fx.vfx_ground_explosion_01",
@@ -535,7 +607,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.explosion_fx.vfx_nuke_explosion_01",
@@ -559,14 +633,16 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.fire.fire_01",
    "scene": "res://g3e/binbun3d/fire/GodotFireVFX/effects/Fire/fire_01.tscn",
    "pack": "fire",
    "api": "particles",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 3,
    "lights": 0,
@@ -583,14 +659,16 @@
     "count": 20
    },
    "kind": "fire",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.fire.fire_trail",
    "scene": "res://g3e/binbun3d/fire/GodotFireVFX/effects/Fire/fire_trail.tscn",
    "pack": "fire",
    "api": "particles",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 1,
    "lights": 0,
@@ -607,7 +685,9 @@
     "count": 20
    },
    "kind": "trail",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.flame_fx.vfx_basic_fire_01",
@@ -631,14 +711,16 @@
     "count": 20
    },
    "kind": "fire",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.godot_portal_vfx.simple_portal_vfx",
    "scene": "res://g3e/binbun3d/godot_portal_vfx/assets/BinbunVFX/portal_vfx/effects/simple/simple_portal_vfx.tscn",
    "pack": "godot_portal_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 4,
    "lights": 1,
@@ -655,7 +737,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_big_impact_01",
@@ -679,7 +763,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_big_impact_02",
@@ -703,7 +789,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_hit_01",
@@ -727,7 +815,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_hit_02",
@@ -751,7 +841,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_impact_01",
@@ -775,7 +867,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.hit_fx.vfx_impact_02",
@@ -799,7 +893,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.ice_vfx.ice_ball_vfx_01",
@@ -823,7 +919,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.ice_vfx.ice_ball_vfx_02",
@@ -847,7 +945,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.impact_vfx.vfx_hit_01",
@@ -871,14 +971,16 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_common",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_common.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 5,
    "lights": 1,
@@ -895,14 +997,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_epic",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_epic.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -919,14 +1023,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_legendary",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_legendary.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -943,14 +1049,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_mythic",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_mythic.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -967,14 +1075,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_rare",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_rare.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 8,
    "lights": 1,
@@ -991,14 +1101,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.ground_loot_vfx_uncommon",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/ground/ground_loot_vfx_uncommon.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 6,
    "lights": 1,
@@ -1015,14 +1127,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_common",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_common.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 5,
    "lights": 1,
@@ -1039,14 +1153,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_epic",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_epic.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -1063,14 +1179,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_legendary",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_legendary.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -1087,14 +1205,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_mythic",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_mythic.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 9,
    "lights": 1,
@@ -1111,14 +1231,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_rare",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_rare.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 8,
    "lights": 1,
@@ -1135,14 +1257,16 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.loot_vfx.loot_vfx_uncommon",
    "scene": "res://g3e/binbun3d/loot_vfx/assets/BinbunVFX/loot_effects/effects/floating/loot_vfx_uncommon.tscn",
    "pack": "loot_vfx",
    "api": "script",
-   "loop": false,
+   "loop": true,
    "duration": null,
    "layers": 6,
    "lights": 1,
@@ -1159,7 +1283,9 @@
     "count": 20
    },
    "kind": "pickup",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_area_vfx.ripple_area_vfx_01",
@@ -1183,7 +1309,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_orb_vfx.magic_orb_flash_vfx_03",
@@ -1207,7 +1335,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_basic_vfx_01",
@@ -1231,7 +1361,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_basic_vfx_02",
@@ -1255,7 +1387,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_basic_vfx_03",
@@ -1279,7 +1413,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_basic_vfx_04",
@@ -1303,7 +1439,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_javelin_vfx_01",
@@ -1327,7 +1465,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_javelin_vfx_02",
@@ -1351,7 +1491,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_javelin_vfx_03",
@@ -1375,7 +1517,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_javelin_vfx_04",
@@ -1399,7 +1543,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_wave_vfx_01",
@@ -1423,7 +1569,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_wave_vfx_02",
@@ -1447,7 +1595,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_wave_vfx_03",
@@ -1471,7 +1621,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.magic_projectiles_vfx.mprojectile_wave_vfx_04",
@@ -1495,7 +1647,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_01",
@@ -1519,7 +1673,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_02",
@@ -1543,7 +1699,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_03",
@@ -1567,7 +1725,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_04",
@@ -1591,7 +1751,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_05",
@@ -1615,7 +1777,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.big_flash_06",
@@ -1639,7 +1803,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_01",
@@ -1663,7 +1829,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_02",
@@ -1687,7 +1855,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_03",
@@ -1711,7 +1881,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_04",
@@ -1735,7 +1907,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_05",
@@ -1759,7 +1933,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.muzzle_flash_06",
@@ -1783,7 +1959,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_01",
@@ -1807,7 +1985,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_02",
@@ -1831,7 +2011,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_03",
@@ -1855,7 +2037,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_04",
@@ -1879,7 +2063,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_05",
@@ -1903,7 +2089,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.short_flash_06",
@@ -1927,7 +2115,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_01",
@@ -1951,7 +2141,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_02",
@@ -1975,7 +2167,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_03",
@@ -1999,7 +2193,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_04",
@@ -2023,7 +2219,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_05",
@@ -2047,7 +2245,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.muzzle_flash_vfx.wide_flash_06",
@@ -2071,7 +2271,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.poison_vfx.stink_small_vfx_01",
@@ -2095,7 +2297,9 @@
     "count": 20
    },
    "kind": "aura",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.poison_vfx.stink_small_vfx_02",
@@ -2119,7 +2323,9 @@
     "count": 20
    },
    "kind": "aura",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_battle_fx.rentro_ground_explosion_01",
@@ -2143,7 +2349,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_battle_fx.retro_explosion_01",
@@ -2167,7 +2375,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_battle_fx.retro_hit_bits_01",
@@ -2191,7 +2401,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_battle_fx.retro_hit_mark_01",
@@ -2215,7 +2427,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_battle_fx.retro_muzzle_flash_01",
@@ -2239,7 +2453,9 @@
     "count": 20
    },
    "kind": "muzzle",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_digital_fx.retro_digi_core_01",
@@ -2263,7 +2479,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_digital_fx.retro_scanner_01",
@@ -2287,7 +2505,9 @@
     "count": 20
    },
    "kind": "beam",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_digital_fx.retro_screen_01",
@@ -2311,7 +2531,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_flame_fx.retro_fire_01",
@@ -2335,7 +2557,9 @@
     "count": 20
    },
    "kind": "fire",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_flame_fx.retro_flameball_01",
@@ -2359,7 +2583,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_flame_fx.retro_flamethrower_01",
@@ -2383,7 +2609,9 @@
     "count": 20
    },
    "kind": "beam",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_flame_fx.retro_mega_fire_01",
@@ -2407,7 +2635,9 @@
     "count": 20
    },
    "kind": "fire",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_magic_fx.blast_vfx_01",
@@ -2431,7 +2661,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_magic_fx.ground_blast_vfx_01",
@@ -2455,7 +2687,9 @@
     "count": 20
    },
    "kind": "burst",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_magic_fx.mega_projectile_vfx_01",
@@ -2479,7 +2713,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_magic_fx.pillar_vfx_01",
@@ -2503,7 +2739,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_magic_fx.projectile_vfx_01",
@@ -2527,7 +2765,9 @@
     "count": 20
    },
    "kind": "projectile",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_runic_fx.retro_rune_01",
@@ -2551,7 +2791,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_runic_fx.retro_rune_area_01",
@@ -2575,7 +2817,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.retro_runic_fx.retro_runespawn_01",
@@ -2599,7 +2843,9 @@
     "count": 20
    },
    "kind": "area",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
   },
   {
    "id": "binbun3d.status_fx.vfx_status_shatter",
@@ -2623,7 +2869,9 @@
     "count": 20
    },
    "kind": "aura",
-   "kind_source": "rule"
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
   }
  ]
 }

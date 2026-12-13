@@ -1,0 +1,27 @@
+{
+  "source": "itch:squigglyfish",
+  "author": "SquigglyFish",
+  "url": "https://squigglyfish.itch.io",
+  "fetched": "2026-12-13",
+  "items": [
+    {
+      "slug": "godot-elemental-spells-vfx-sfx-sampler",
+      "url": "https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler",
+      "title": "Free Godot 4 Elemental Spells VFX + SFX Sampler: Fire, Ice, Lightning",
+      "author": "SquigglyFish",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "20702849",
+          "label": "Godot4_Elemental_Spells_VFX_SFX_Sampler.zip",
+          "file": "godot-elemental-spells-vfx-sfx-sampler-sampler.zip",
+          "bytes": 2575930,
+          "sha256": "b94c575e76c500b05c3332b80c4637b37a378479dc696527ee722ee424e57c0a",
+          "kind": "download"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ extends Node
 ## Flags: --index=<url | path to index.json> (also env G3E_INDEX). Packs are cached in user://cache by sha256.
 
 signal status(text: String)
+signal progress(label: String, done: int, total: int)  # a download running (total 0 = unknown size); done = total ends it
 signal loaded
 
 const CLIENT_VERSION := 1  # index.json min_client must be <= this
@@ -13,11 +14,13 @@ const CACHE := "user://cache"
 var index: Dictionary = {}
 var kinds: Dictionary = {}
 var effects: Array = []  # catalogue entries, each + "source"
-var sources: Array = []
+var sources: Array = []  # [{id, author, title, url, effects}]
 var index_url := ""
 var error := ""
 var busy := false
 var _mounted := {}
+var _req: HTTPRequest
+var _req_label := ""
 
 
 func _ready() -> void:
@@ -95,10 +98,15 @@ func load_all(force := false) -> void:
 		if typeof(cat) != TYPE_DICTIONARY:
 			error = "No catalogue in pack %s" % pk.get("file", "")
 			continue
+		var driver: Dictionary = cat.get("driver", {})
+		var author := str(cat.get("author", s["id"]))
 		for e in cat.get("effects", []):
 			e["source"] = str(s["id"])
+			e["author"] = author
+			e["driver"] = driver
 			effects.append(e)
-		sources.append(str(s["id"]))
+		sources.append({"id": str(s["id"]), "author": author, "title": str(cat.get("title", "")),
+			"url": str(cat.get("url", "")), "effects": int(cat.get("effects", []).size())})
 	var line := "%d effects · %d source(s) · packs %s" % [effects.size(), sources.size(), str(index.get("built", "?"))]
 	if restart_needed:
 		line += " · restart the app to use the new packs"
@@ -119,7 +127,7 @@ func _fail(msg: String) -> void:
 func _fetch_text(url: String, cache_path: String, force: bool) -> String:
 	if is_local(url):
 		return FileAccess.get_file_as_string(url) if FileAccess.file_exists(url) else ""
-	var res: Array = await _http(url, "")
+	var res: Array = await _http(url, "", "index")
 	if int(res[0]) == HTTPRequest.RESULT_SUCCESS and int(res[1]) == 200:
 		var body: PackedByteArray = res[3]
 		var f := FileAccess.open(cache_path, FileAccess.WRITE)
@@ -142,7 +150,7 @@ func _fetch_pack(pk: Dictionary) -> String:
 	if FileAccess.file_exists(dest) and FileAccess.get_sha256(dest) == sha:
 		return dest
 	status.emit("Downloading %s (%.1f MB) ..." % [file, float(pk.get("size", 0)) / 1e6])
-	var res: Array = await _http(index_url.get_base_dir() + "/" + file, dest)
+	var res: Array = await _http(index_url.get_base_dir() + "/" + file, dest, file)
 	if int(res[0]) != HTTPRequest.RESULT_SUCCESS or int(res[1]) != 200 or FileAccess.get_sha256(dest) != sha:
 		error = "Download failed: %s (result %s, HTTP %s)" % [file, res[0], res[1]]
 		DirAccess.remove_absolute(dest)
@@ -150,7 +158,7 @@ func _fetch_pack(pk: Dictionary) -> String:
 	return dest
 
 
-func _http(url: String, download_to: String) -> Array:
+func _http(url: String, download_to: String, label: String) -> Array:
 	var req := HTTPRequest.new()
 	req.max_redirects = 8  # GitHub release assets redirect to their storage host
 	req.download_file = download_to
@@ -160,6 +168,16 @@ func _http(url: String, download_to: String) -> Array:
 	if err != OK:
 		req.queue_free()
 		return [HTTPRequest.RESULT_CANT_CONNECT, 0, PackedStringArray(), PackedByteArray()]
+	_req = req
+	_req_label = label
 	var res: Array = await req.request_completed
+	_req = null
+	var n := req.get_downloaded_bytes()
+	progress.emit(label, n, n)
 	req.queue_free()
 	return res
+
+
+func _process(_dt: float) -> void:
+	if _req and is_instance_valid(_req):
+		progress.emit(_req_label, _req.get_downloaded_bytes(), maxi(_req.get_body_size(), 0))

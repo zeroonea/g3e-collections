@@ -1,0 +1,400 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/sfx/lightning_strike_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/sfx/lightning_strike_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/sfx/lightning_strike_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/sfx/lightning_strike_04.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/sfx/lightning_strike_05.wav" id="s5"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/bolt_const.gdshader" id="sh_bolt_const"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/burst.gdshader" id="sh_burst"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/ground_cracks.gdshader" id="sh_ground_cracks"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/puff.gdshader" id="sh_puff"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/ripple_ring.gdshader" id="sh_ripple_ring"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/spark.gdshader" id="sh_spark"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/zap.gdshader" id="sh_zap"]
+
+[sub_resource type="ShaderMaterial" id="mat_scorch"]
+render_priority = -4
+shader = ExtResource("sh_ground_cracks")
+shader_parameter/soft_distance = null
+shader_parameter/hot = Color(0.75, 0.92, 1, 1)
+shader_parameter/cold = null
+shader_parameter/count = 11.0
+shader_parameter/width = null
+
+[sub_resource type="PlaneMesh" id="mesh_scorch"]
+material = SubResource("mat_scorch")
+size = Vector2(2.8, 2.8)
+
+[sub_resource type="ShaderMaterial" id="mat_ring"]
+render_priority = -2
+shader = ExtResource("sh_ripple_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/trough = Color(0.04, 0.03, 0.06, 0.6)
+shader_parameter/thickness = 0.25
+shader_parameter/start_radius = 0.2
+shader_parameter/reach = null
+shader_parameter/delay = null
+shader_parameter/pop = null
+shader_parameter/ease = null
+shader_parameter/ticks = null
+
+[sub_resource type="PlaneMesh" id="mesh_ring"]
+material = SubResource("mat_ring")
+size = Vector2(3.2, 3.2)
+
+[sub_resource type="ShaderMaterial" id="mat_crawl"]
+render_priority = -3
+shader = ExtResource("sh_zap")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/count = 12.0
+shader_parameter/fill = 0.7
+shader_parameter/width = 0.045
+shader_parameter/flicker = null
+shader_parameter/inner_radius = 0.06
+shader_parameter/reach = null
+shader_parameter/sway = null
+shader_parameter/kinks = null
+shader_parameter/forks = null
+shader_parameter/ball = null
+shader_parameter/grow = null
+shader_parameter/thin = 1.0
+shader_parameter/strobe = 0.25
+shader_parameter/delay = null
+shader_parameter/billboard = false
+
+[sub_resource type="PlaneMesh" id="mesh_crawl"]
+material = SubResource("mat_crawl")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="ShaderMaterial" id="mat_smoke"]
+render_priority = -1
+shader = ExtResource("sh_puff")
+shader_parameter/soft_distance = 0.15
+shader_parameter/light = Color(0.5, 0.5, 0.56, 1)
+shader_parameter/dark = Color(0.22, 0.21, 0.27, 1)
+shader_parameter/opacity = 0.5
+
+[sub_resource type="QuadMesh" id="mesh_smoke"]
+material = SubResource("mat_smoke")
+size = Vector2(0.6, 0.6)
+
+[sub_resource type="ShaderMaterial" id="mat_bolt"]
+render_priority = 0
+shader = ExtResource("sh_bolt_const")
+shader_parameter/soft_distance = 0.15
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/along_velocity = null
+shader_parameter/width = 0.26
+shader_parameter/sway = 0.4
+shader_parameter/kinks = 2.2
+shader_parameter/flicker = 14.0
+shader_parameter/forks = 0.85
+shader_parameter/fork_every = 0.7
+shader_parameter/fork_spread = 0.38
+shader_parameter/strobe = 0.3
+shader_parameter/hold = 0.3
+shader_parameter/strike = 0.04
+shader_parameter/thin = 1.0
+shader_parameter/far_fade = 0.25
+shader_parameter/fade = null
+
+[sub_resource type="QuadMesh" id="mesh_bolt"]
+material = SubResource("mat_bolt")
+size = Vector2(1.4, 3.2)
+
+[sub_resource type="ShaderMaterial" id="mat_restrike"]
+render_priority = 0
+shader = ExtResource("sh_bolt_const")
+shader_parameter/soft_distance = 0.15
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/along_velocity = null
+shader_parameter/width = 0.2
+shader_parameter/sway = 0.4
+shader_parameter/kinks = 2.2
+shader_parameter/flicker = 14.0
+shader_parameter/forks = 0.7
+shader_parameter/fork_every = 0.7
+shader_parameter/fork_spread = 0.38
+shader_parameter/strobe = null
+shader_parameter/hold = null
+shader_parameter/strike = null
+shader_parameter/thin = 1.0
+shader_parameter/far_fade = 0.25
+shader_parameter/fade = null
+
+[sub_resource type="QuadMesh" id="mesh_restrike"]
+material = SubResource("mat_restrike")
+size = Vector2(1.3, 3.2)
+
+[sub_resource type="ShaderMaterial" id="mat_arcs"]
+render_priority = 1
+shader = ExtResource("sh_bolt_const")
+shader_parameter/soft_distance = 0.08
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/along_velocity = true
+shader_parameter/width = 0.22
+shader_parameter/sway = null
+shader_parameter/kinks = 9.0
+shader_parameter/flicker = null
+shader_parameter/forks = null
+shader_parameter/fork_every = 0.3
+shader_parameter/fork_spread = null
+shader_parameter/strobe = 0.5
+shader_parameter/hold = null
+shader_parameter/strike = null
+shader_parameter/thin = 1.0
+shader_parameter/far_fade = null
+shader_parameter/fade = null
+
+[sub_resource type="QuadMesh" id="mesh_arcs"]
+material = SubResource("mat_arcs")
+size = Vector2(0.25, 0.6)
+
+[sub_resource type="ShaderMaterial" id="mat_sparks"]
+render_priority = 2
+shader = ExtResource("sh_spark")
+shader_parameter/soft_distance = null
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/cool = Color(0.55, 0.4, 1, 1)
+shader_parameter/appear_at = null
+
+[sub_resource type="QuadMesh" id="mesh_sparks"]
+material = SubResource("mat_sparks")
+size = Vector2(0.035, 0.35)
+
+[sub_resource type="ShaderMaterial" id="mat_flash"]
+render_priority = 3
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(0.6, 0.7, 1, 1)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.45
+
+[sub_resource type="QuadMesh" id="mesh_flash"]
+material = SubResource("mat_flash")
+size = Vector2(3.6, 3.6)
+
+[sub_resource type="ShaderMaterial" id="mat_burst"]
+render_priority = 4
+shader = ExtResource("sh_burst")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/spikes = 8.0
+shader_parameter/jag = null
+
+[sub_resource type="QuadMesh" id="mesh_burst"]
+material = SubResource("mat_burst")
+size = Vector2(1.7, 1.7)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+stream_4/stream = ExtResource("s5")
+
+[node name="LightningStrike" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_height = 0.0
+metadata/stage_distance = 7.5
+
+[node name="Scorch" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+emitting = false
+amount = 1
+lifetime = 1.3
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_scorch")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Ring" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 1
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ring")
+gravity = Vector3(0, 0, 0)
+
+[node name="Crawl" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+emitting = false
+amount = 1
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_crawl")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+emitting = false
+amount = 5
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 0.3
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_smoke")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+damping_min = 0.5
+damping_max = 1.0
+angle_max = 360.0
+scale_amount_min = 0.7
+scale_amount_max = 1.3
+
+[node name="Bolt" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+emitting = false
+amount = 1
+lifetime = 0.5
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_bolt")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Restrike" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_restrike")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.26
+
+[node name="Arcs" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+emitting = false
+amount = 12
+lifetime = 0.9
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_arcs")
+emission_shape = 5
+emission_points = PackedVector3Array(-0.008940362, 0.00019619225, -0.27622968, -0.06270042, -0.009050927, -0.36303934, -0.11198277, -0.008510166, -0.41687223, -0.16593067, 0.0073531982, -0.4066405, -0.16733864, 0.005037783, -0.39577413, -0.2460456, 0.0038507162, -0.38958412, -0.225493, 0.006562071, -0.30787125, -0.21141464, -0.0049354834, -0.23244353, -0.29511628, -0.0057018716, -0.25350055, -0.34589744, -0.0063240766, -0.24671969, -0.18148427, 0.0092864735, -0.10442046, -0.35687557, -0.00074659346, -0.1863349, -0.35663456, 0.0025068903, -0.14110425, -0.41752037, -0.0049738945, -0.08394439, -0.32903925, 0.0042483867, -0.05296847, -0.37790877, -0.006459939, -0.011908539, -0.16523853, 0.0056807576, 0.009309327, -0.30697116, 0.0006274533, 0.050266583, -0.35701397, -0.003591349, 0.094297834, -0.25046703, 0.005528182, 0.08342533, -0.2797508, -0.002967885, 0.14707947, -0.21782762, 0.0020166659, 0.123216905, -0.1585886, -0.0067444444, 0.11337249, -0.33955693, -0.0026897304, 0.33475646, -0.24048753, 0.0021624719, 0.26831242, -0.09067766, 0.009897289, 0.12821168, -0.10805006, -0.0011377835, 0.18986161, -0.08266452, 0.00012424111, 0.17728597, -0.15094094, 0.007412579, 0.451676, -0.119556226, 0.0010154605, 0.42530742, -0.055593703, 0.0028705215, 0.36655134, -0.024559101, -0.0065491074, 0.49433684, 0.026493432, -0.0050123525, 0.4006319, 0.049343448, 0.0060227057, 0.30649313, 0.069966, -0.008853681, 0.24465886, 0.09018308, -0.0011864805, 0.25376043, 0.19948205, 0.004293551, 0.44349334, 0.24704926, -0.0061297095, 0.41085485, 0.24270841, -0.007995888, 0.36182562, 0.2654605, -0.002053312, 0.32296246, 0.15478495, -0.0031753527, 0.1371285, 0.3874577, -0.0025890642, 0.29544395, 0.20093134, 0.0051276647, 0.118537925, 0.33931977, 0.0049050176, 0.15974514, 0.33084247, 0.006985346, 0.1261696, 0.3945202, 0.002707541, 0.10819267, 0.12832724, 0.0013043904, 0.019099768, 0.23029032, -0.0032715588, 0.0023768307, 0.19299701, -0.008517496, -0.0099361185, 0.4589596, 0.0016096508, -0.06806276, 0.37330198, 0.0054318355, -0.09962389, 0.13217385, 0.006935037, -0.04681053, 0.29401296, 0.004836539, -0.14660197, 0.3669819, -0.008301171, -0.19996628, 0.17855528, 0.005719843, -0.13453014, 0.34550008, 0.008988739, -0.33372134, 0.3301194, 0.0068583116, -0.36292705, 0.28277817, -0.002920693, -0.3521457, 0.12665023, -0.00929153, -0.23568185, 0.18900786, 0.0009193969, -0.4491778, 0.14518727, -0.0032960128, -0.35523897, 0.090325765, 0.009185481, -0.29823586, 0.050059058, 0.0006276989, -0.31031016, 0.0044554593, -0.0015568447, -0.2787565)
+emission_normals = PackedVector3Array(-0.02070916, 0.76822126, -0.63984936, -0.108953044, 0.76822126, -0.6308449, -0.16608237, 0.76822126, -0.61826587, -0.24186747, 0.76822126, -0.5927362, -0.24930969, 0.76822126, -0.58964455, -0.3418465, 0.76822126, -0.54127353, -0.3782771, 0.76822126, -0.5164712, -0.43074876, 0.76822126, -0.47359428, -0.48562184, 0.76822126, -0.41714203, -0.5211887, 0.76822126, -0.3717504, -0.5548913, 0.76822126, -0.3192674, -0.5674871, 0.76822126, -0.2963012, -0.595284, 0.76822126, -0.23552708, -0.6276248, 0.76822126, -0.12618686, -0.63204724, 0.76822126, -0.101746455, -0.63986677, 0.76822126, -0.020163273, -0.63917077, 0.76822126, 0.036010064, -0.63177025, 0.76822126, 0.103452496, -0.6189578, 0.76822126, 0.16348486, -0.60737854, 0.76822126, 0.20230506, -0.5666425, 0.76822126, 0.29791328, -0.5572145, 0.76822126, 0.3151953, -0.520792, 0.76822126, 0.372306, -0.45588982, 0.76822126, 0.44944468, -0.42728448, 0.76822126, 0.47672215, -0.3696604, 0.76822126, 0.52267313, -0.31664282, 0.76822126, 0.55639315, -0.2705394, 0.76822126, 0.5802107, -0.2029065, 0.76822126, 0.6071779, -0.17324452, 0.76822126, 0.6162973, -0.09599695, 0.76822126, 0.632946, -0.031765763, 0.76822126, 0.63939583, 0.042242564, 0.76822126, 0.6387892, 0.10175535, 0.76822126, 0.6320458, 0.1760198, 0.76822126, 0.6155104, 0.21437752, 0.76822126, 0.60322326, 0.26261058, 0.76822126, 0.5838422, 0.32989863, 0.76822126, 0.54863733, 0.35662603, 0.76822126, 0.5316521, 0.40650558, 0.76822126, 0.49455968, 0.47918335, 0.76822126, 0.42452252, 0.5090721, 0.76822126, 0.38817728, 0.551385, 0.76822126, 0.3252854, 0.5792079, 0.76822126, 0.2726798, 0.59816355, 0.76822126, 0.2281148, 0.61738926, 0.76822126, 0.16931197, 0.6332093, 0.76822126, 0.094244614, 0.64015025, 0.76822126, 0.006607002, 0.63933766, 0.76822126, -0.032915197, 0.6332589, 0.76822126, -0.09391097, 0.6185369, 0.76822126, -0.16507024, 0.60345674, 0.76822126, -0.2137195, 0.5729133, 0.76822126, -0.2856684, 0.56214744, 0.76822126, -0.30631083, 0.51130277, 0.76822126, -0.3852344, 0.46045965, 0.76822126, -0.4447617, 0.43076727, 0.76822126, -0.47357744, 0.4008369, 0.76822126, -0.49916512, 0.30303746, 0.76822126, -0.5639187, 0.24829453, 0.76822126, -0.59007275, 0.24219796, 0.76822126, -0.5926012, 0.18556648, 0.76822126, -0.61269987, 0.101956055, 0.76822126, -0.63201344, 0.010230976, 0.76822126, -0.6401026)
+particle_flag_align_y = true
+direction = Vector3(0, 0, 1)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.02
+initial_velocity_max = 0.02
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.15
+metadata/ring_up = 1.2
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+emitting = false
+amount = 22
+lifetime = 0.6
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+lifetime_randomness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_sparks")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.35
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 40.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+damping_min = 1.0
+damping_max = 2.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+
+[node name="Flash" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flash")
+gravity = Vector3(0, 0, 0)
+
+[node name="Burst" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+emitting = false
+amount = 1
+lifetime = 0.18
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_burst")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")

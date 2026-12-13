@@ -1,0 +1,186 @@
+{
+ "format": "g3e.catalog/1",
+ "source": "squigglyfish",
+ "library_root": "res://g3e/squigglyfish",
+ "author": "SquigglyFish",
+ "url": "https://squigglyfish.itch.io",
+ "title": "Free Godot 4 Elemental Spells VFX + SFX Sampler: Fire, Ice, Lightning",
+ "defaults": {
+  "cast_shadow": "off (baked)",
+  "lights": "off (driver param light=true turns them on)"
+ },
+ "driver": {
+  "mode": "vendor",
+  "prepare": {
+   "play_on_ready": false,
+   "auto_free": false
+  },
+  "play": "play",
+  "stop": "stop"
+ },
+ "packs": {
+  "godot_elemental_spells_vfx_sfx_sampler": {
+   "url": "https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler",
+   "title": "Free Godot 4 Elemental Spells VFX + SFX Sampler: Fire, Ice, Lightning",
+   "author": "SquigglyFish"
+  }
+ },
+ "effects": [
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.fire_aura",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/fire_aura.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": true,
+   "duration": null,
+   "layers": 6,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/fire_aura/fire_aura.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0506,
+    "coverage_forward": 0.054,
+    "draws_per_fx": 6.0,
+    "draws_per_fx_vendor": 6.0,
+    "prims_per_fx": 130,
+    "count": 20
+   },
+   "kind": "aura",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  },
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.fireball",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fireball/fireball.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": true,
+   "duration": null,
+   "layers": 5,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/fireball/fireball.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0065,
+    "coverage_forward": 0.007,
+    "draws_per_fx": 5.0,
+    "draws_per_fx_vendor": 5.0,
+    "prims_per_fx": 162,
+    "count": 20
+   },
+   "kind": "projectile",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  },
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.ice_impact",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/ice_impact/ice_impact.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": false,
+   "duration": 0.8,
+   "layers": 6,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/ice_impact/ice_impact.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0243,
+    "coverage_forward": 0.027,
+    "draws_per_fx": 6.0,
+    "draws_per_fx_vendor": 8.75,
+    "prims_per_fx": 292,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  },
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.ice_spikes",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/ice_spikes/ice_spikes.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": false,
+   "duration": 1.3,
+   "layers": 10,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/ice_spikes/ice_spikes.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0743,
+    "coverage_forward": 0.0766,
+    "draws_per_fx": 10.0,
+    "draws_per_fx_vendor": 21.25,
+    "prims_per_fx": 450,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
+  },
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.lightning_cast",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/lightning_cast.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": false,
+   "duration": 0.8,
+   "layers": 8,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/lightning_cast/lightning_cast.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0213,
+    "coverage_forward": 0.0217,
+    "draws_per_fx": 8.0,
+    "draws_per_fx_vendor": 8.0,
+    "prims_per_fx": 108,
+    "count": 20
+   },
+   "kind": "cast",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  },
+  {
+   "id": "squigglyfish.godot_elemental_spells_vfx_sfx_sampler.lightning_strike",
+   "scene": "res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_strike/lightning_strike.tscn",
+   "pack": "godot_elemental_spells_vfx_sfx_sampler",
+   "api": "script",
+   "loop": false,
+   "duration": 1.3,
+   "layers": 10,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "godot-elemental-spells-vfx-sfx-sampler/src/godot-elemental-spells-vfx-sfx-sampler-sampler/Godot4_Elemental_Spells_VFX_SFX_Sampler/fx/lightning_strike/lightning_strike.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0714,
+    "coverage_forward": 0.0638,
+    "draws_per_fx": 10.0,
+    "draws_per_fx_vendor": 10.0,
+    "prims_per_fx": 92,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/sfx/lightning_cast_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/sfx/lightning_cast_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/sfx/lightning_cast_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/sfx/lightning_cast_04.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/lightning_cast/sfx/lightning_cast_05.wav" id="s5"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/bolt_const.gdshader" id="sh_bolt_const"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/glint.gdshader" id="sh_glint"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/spark.gdshader" id="sh_spark"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/zap.gdshader" id="sh_zap"]
+
+[sub_resource type="ShaderMaterial" id="mat_glow"]
+render_priority = -2
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.5, 0.6, 1, 0.7)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.45
+
+[sub_resource type="QuadMesh" id="mesh_glow"]
+material = SubResource("mat_glow")
+size = Vector2(1.7, 1.7)
+
+[sub_resource type="ShaderMaterial" id="mat_charge"]
+render_priority = -1
+shader = ExtResource("sh_zap")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/count = 6.0
+shader_parameter/fill = 0.65
+shader_parameter/width = 0.07
+shader_parameter/flicker = null
+shader_parameter/inner_radius = 0.2
+shader_parameter/reach = 0.95
+shader_parameter/sway = 0.8
+shader_parameter/kinks = null
+shader_parameter/forks = null
+shader_parameter/ball = 0.3
+shader_parameter/grow = 1.0
+shader_parameter/thin = null
+shader_parameter/strobe = null
+shader_parameter/delay = null
+shader_parameter/billboard = null
+
+[sub_resource type="QuadMesh" id="mesh_charge"]
+material = SubResource("mat_charge")
+size = Vector2(1.8, 1.8)
+
+[sub_resource type="ShaderMaterial" id="mat_arcs"]
+render_priority = 1
+shader = ExtResource("sh_bolt_const")
+shader_parameter/soft_distance = 0.08
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/along_velocity = true
+shader_parameter/width = 0.22
+shader_parameter/sway = null
+shader_parameter/kinks = 9.0
+shader_parameter/flicker = null
+shader_parameter/forks = null
+shader_parameter/fork_every = 0.3
+shader_parameter/fork_spread = null
+shader_parameter/strobe = 0.45
+shader_parameter/hold = null
+shader_parameter/strike = null
+shader_parameter/thin = null
+shader_parameter/far_fade = null
+shader_parameter/fade = null
+
+[sub_resource type="QuadMesh" id="mesh_arcs"]
+material = SubResource("mat_arcs")
+size = Vector2(0.2, 0.5)
+
+[sub_resource type="ShaderMaterial" id="mat_sparks"]
+render_priority = 2
+shader = ExtResource("sh_spark")
+shader_parameter/soft_distance = null
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/cool = Color(0.55, 0.4, 1, 1)
+shader_parameter/appear_at = null
+
+[sub_resource type="QuadMesh" id="mesh_sparks"]
+material = SubResource("mat_sparks")
+size = Vector2(0.03, 0.22)
+
+[sub_resource type="ShaderMaterial" id="mat_release"]
+render_priority = 3
+shader = ExtResource("sh_zap")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/count = 8.0
+shader_parameter/fill = 0.9
+shader_parameter/width = 0.06
+shader_parameter/flicker = null
+shader_parameter/inner_radius = 0.08
+shader_parameter/reach = null
+shader_parameter/sway = null
+shader_parameter/kinks = null
+shader_parameter/forks = 1.0
+shader_parameter/ball = 0.2
+shader_parameter/grow = null
+shader_parameter/thin = 1.0
+shader_parameter/strobe = null
+shader_parameter/delay = 0.645
+shader_parameter/billboard = null
+
+[sub_resource type="QuadMesh" id="mesh_release"]
+material = SubResource("mat_release")
+size = Vector2(2.4, 2.4)
+
+[sub_resource type="ShaderMaterial" id="mat_glint"]
+render_priority = 5
+shader = ExtResource("sh_glint")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.4, 0.93, 1, 1)
+shader_parameter/delay = 0.667
+shader_parameter/pinch = 0.42
+
+[sub_resource type="QuadMesh" id="mesh_glint"]
+material = SubResource("mat_glint")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="ShaderMaterial" id="mat_aftershock"]
+render_priority = 1
+shader = ExtResource("sh_bolt_const")
+shader_parameter/soft_distance = 0.08
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.4, 0.93, 1, 1)
+shader_parameter/rim = Color(0.52, 0.28, 1, 1)
+shader_parameter/along_velocity = true
+shader_parameter/width = 0.22
+shader_parameter/sway = null
+shader_parameter/kinks = 9.0
+shader_parameter/flicker = null
+shader_parameter/forks = null
+shader_parameter/fork_every = 0.3
+shader_parameter/fork_spread = null
+shader_parameter/strobe = 0.5
+shader_parameter/hold = null
+shader_parameter/strike = null
+shader_parameter/thin = 1.0
+shader_parameter/far_fade = null
+shader_parameter/fade = null
+
+[sub_resource type="QuadMesh" id="mesh_aftershock"]
+material = SubResource("mat_aftershock")
+size = Vector2(0.25, 0.55)
+
+[sub_resource type="ShaderMaterial" id="mat_spit"]
+render_priority = 2
+shader = ExtResource("sh_spark")
+shader_parameter/soft_distance = null
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/cool = Color(0.55, 0.4, 1, 1)
+shader_parameter/appear_at = null
+
+[sub_resource type="QuadMesh" id="mesh_spit"]
+material = SubResource("mat_spit")
+size = Vector2(0.03, 0.26)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+stream_4/stream = ExtResource("s5")
+
+[node name="LightningCast" type="Node3D"]
+script = ExtResource("fx")
+
+[node name="Glow" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.45
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_glow")
+gravity = Vector3(0, 0, 0)
+
+[node name="Charge" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.42
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_charge")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Arcs" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 7
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_arcs")
+emission_shape = 1
+emission_sphere_radius = 0.2
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.02
+initial_velocity_max = 0.02
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.15
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.75
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 0.7
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_sparks")
+emission_shape = 2
+emission_sphere_radius = 0.65
+particle_flag_align_y = true
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -13.0
+radial_accel_max = -9.0
+
+[node name="Release" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.62
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_release")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Glint" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 1
+lifetime = 0.6
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_glint")
+gravity = Vector3(0, 0, 0)
+
+[node name="Aftershock" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.38
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_aftershock")
+emission_shape = 1
+emission_sphere_radius = 0.35
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.02
+initial_velocity_max = 0.02
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.15
+metadata/delay = 0.4
+
+[node name="Spit" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+lifetime_randomness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_spit")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 8.0
+damping_min = 2.0
+damping_max = 4.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+metadata/delay = 0.4
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")

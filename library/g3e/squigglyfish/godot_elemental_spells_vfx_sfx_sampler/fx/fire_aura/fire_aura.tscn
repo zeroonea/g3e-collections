@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/sfx/fire_aura_loop.wav" id="loop"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/flame.gdshader" id="sh_flame"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/ripple_ring.gdshader" id="sh_ripple_ring"]
+[ext_resource type="Shader" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/shared/spark.gdshader" id="sh_spark"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/sfx/fire_aura_start_01.wav" id="start1"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/sfx/fire_aura_start_02.wav" id="start2"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/sfx/fire_aura_stop_01.wav" id="stop1"]
+[ext_resource type="AudioStream" path="res://g3e/squigglyfish/godot_elemental_spells_vfx_sfx_sampler/fx/fire_aura/sfx/fire_aura_stop_02.wav" id="stop2"]
+
+[sub_resource type="ShaderMaterial" id="mat_pulse"]
+render_priority = -2
+shader = ExtResource("sh_ripple_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.9, 0.5, 0.75)
+shader_parameter/body = Color(1, 0.6, 0.12, 1)
+shader_parameter/rim = Color(0.88, 0.2, 0.06, 1)
+shader_parameter/trough = null
+shader_parameter/thickness = 0.16
+shader_parameter/start_radius = 0.35
+shader_parameter/reach = null
+shader_parameter/delay = null
+shader_parameter/pop = 0.0
+shader_parameter/ease = 1.5
+shader_parameter/ticks = null
+
+[sub_resource type="PlaneMesh" id="mesh_pulse"]
+material = SubResource("mat_pulse")
+size = Vector2(2.8, 2.8)
+
+[sub_resource type="ShaderMaterial" id="mat_flames"]
+render_priority = -1
+shader = ExtResource("sh_flame")
+shader_parameter/soft_distance = 0.1
+shader_parameter/core = Color(1, 0.96, 0.72, 1)
+shader_parameter/body = Color(1, 0.6, 0.12, 1)
+shader_parameter/rim = Color(0.88, 0.2, 0.06, 1)
+shader_parameter/stretch = 0.8
+shader_parameter/flicker = null
+shader_parameter/shrink = 0.6
+shader_parameter/opacity = null
+shader_parameter/delay = null
+
+[sub_resource type="QuadMesh" id="mesh_flames"]
+material = SubResource("mat_flames")
+size = Vector2(0.4, 0.75)
+
+[sub_resource type="ShaderMaterial" id="mat_wisps"]
+render_priority = 0
+shader = ExtResource("sh_flame")
+shader_parameter/soft_distance = 0.1
+shader_parameter/core = Color(1, 0.96, 0.72, 1)
+shader_parameter/body = Color(1, 0.6, 0.12, 1)
+shader_parameter/rim = Color(0.88, 0.2, 0.06, 1)
+shader_parameter/stretch = 0.85
+shader_parameter/flicker = null
+shader_parameter/shrink = 0.5
+shader_parameter/opacity = null
+shader_parameter/delay = null
+
+[sub_resource type="QuadMesh" id="mesh_wisps"]
+material = SubResource("mat_wisps")
+size = Vector2(0.3, 0.8)
+
+[sub_resource type="ShaderMaterial" id="mat_embers"]
+render_priority = 1
+shader = ExtResource("sh_spark")
+shader_parameter/soft_distance = null
+shader_parameter/hot = Color(1, 0.9, 0.5, 1)
+shader_parameter/cool = Color(1, 0.35, 0.05, 1)
+shader_parameter/appear_at = null
+
+[sub_resource type="QuadMesh" id="mesh_embers"]
+material = SubResource("mat_embers")
+size = Vector2(0.03, 0.14)
+
+[sub_resource type="ShaderMaterial" id="mat_ignite"]
+render_priority = -2
+shader = ExtResource("sh_ripple_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.96, 0.72, 1)
+shader_parameter/body = Color(1, 0.6, 0.12, 1)
+shader_parameter/rim = Color(0.88, 0.2, 0.06, 1)
+shader_parameter/trough = null
+shader_parameter/thickness = 0.3
+shader_parameter/start_radius = 0.25
+shader_parameter/reach = null
+shader_parameter/delay = null
+shader_parameter/pop = null
+shader_parameter/ease = null
+shader_parameter/ticks = null
+
+[sub_resource type="PlaneMesh" id="mesh_ignite"]
+material = SubResource("mat_ignite")
+size = Vector2(3.4, 3.4)
+
+[sub_resource type="ShaderMaterial" id="mat_flare"]
+render_priority = 1
+shader = ExtResource("sh_flame")
+shader_parameter/soft_distance = 0.1
+shader_parameter/core = Color(1, 0.96, 0.72, 1)
+shader_parameter/body = Color(1, 0.6, 0.12, 1)
+shader_parameter/rim = Color(0.88, 0.2, 0.06, 1)
+shader_parameter/stretch = 0.8
+shader_parameter/flicker = null
+shader_parameter/shrink = null
+shader_parameter/opacity = null
+shader_parameter/delay = null
+
+[sub_resource type="QuadMesh" id="mesh_flare"]
+material = SubResource("mat_flare")
+size = Vector2(0.6, 1.1)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("start1")
+stream_1/stream = ExtResource("start2")
+
+[sub_resource type="AudioStreamRandomizer" id="snd_stop"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("stop1")
+stream_1/stream = ExtResource("stop2")
+
+[node name="FireAura" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_height = 0.0
+metadata/stage_distance = 4.5
+
+[node name="Pulse" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 2
+lifetime = 1.2
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_pulse")
+gravity = Vector3(0, 0, 0)
+
+[node name="Flames" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+emitting = false
+amount = 28
+lifetime = 0.6
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flames")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.5
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 8.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 1.6
+angle_max = 360.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+
+[node name="Wisps" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+emitting = false
+lifetime = 0.8
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_wisps")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.45
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 6.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.6
+initial_velocity_max = 2.4
+angle_max = 360.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+
+[node name="Embers" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+emitting = false
+amount = 14
+preprocess = 0.016666666666666666
+lifetime_randomness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_embers")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.65
+emission_ring_inner_radius = 0.2
+emission_ring_cone_angle = 90.0
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0.5, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.6
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+
+[node name="Ignite" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+emitting = false
+amount = 1
+lifetime = 0.35
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ignite")
+gravity = Vector3(0, 0, 0)
+
+[node name="Flare" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flare")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.45
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 10.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+angle_max = 360.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")
+volume_db = -6.0
+
+[node name="Loop" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("loop")
+volume_db = -9.0
+
+[node name="Stop" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd_stop")
+volume_db = -7.0

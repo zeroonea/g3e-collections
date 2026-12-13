@@ -1,0 +1,109 @@
+{
+ "format": "g3e.catalog/1",
+ "source": "fcidade",
+ "library_root": "res://g3e/fcidade",
+ "author": "Francisco Cidade",
+ "url": "https://fcidade.itch.io",
+ "title": "Toon VFX for Godot - 30 Particle Effects",
+ "defaults": {
+  "cast_shadow": "off (baked)",
+  "lights": "off (driver param light=true turns them on)"
+ },
+ "driver": {
+  "mode": "vendor",
+  "prepare": {
+   "autoplay": false,
+   "free_when_done": false
+  },
+  "play": "play",
+  "finished_signal": "finished",
+  "tint": "tint"
+ },
+ "packs": {
+  "toon_vfx_godot": {
+   "url": "https://fcidade.itch.io/toon-vfx-godot",
+   "title": "Toon VFX for Godot - 30 Particle Effects",
+   "author": "Francisco Cidade"
+  }
+ },
+ "effects": [
+  {
+   "id": "fcidade.toon_vfx_godot.dust_landing",
+   "scene": "res://g3e/fcidade/toon_vfx_godot/addons/toon_vfx/effects/dust_landing.tscn",
+   "pack": "toon_vfx_godot",
+   "api": "script",
+   "loop": false,
+   "duration": 0.75,
+   "layers": 1,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "toon-vfx-godot/src/toon-vfx-godot-free/toon-vfx/addons/toon_vfx/effects/dust_landing.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0269,
+    "coverage_forward": 0.0406,
+    "draws_per_fx": 1.0,
+    "draws_per_fx_vendor": 5.0,
+    "prims_per_fx": 28,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "ground",
+   "place_source": "rule"
+  },
+  {
+   "id": "fcidade.toon_vfx_godot.hit_spark",
+   "scene": "res://g3e/fcidade/toon_vfx_godot/addons/toon_vfx/effects/hit_spark.tscn",
+   "pack": "toon_vfx_godot",
+   "api": "script",
+   "loop": false,
+   "duration": 0.54,
+   "layers": 5,
+   "lights": 1,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "toon-vfx-godot/src/toon-vfx-godot-free/toon-vfx/addons/toon_vfx/effects/hit_spark.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0374,
+    "coverage_forward": 0.038,
+    "draws_per_fx": 5.0,
+    "draws_per_fx_vendor": 25.0,
+    "prims_per_fx": 48,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  },
+  {
+   "id": "fcidade.toon_vfx_godot.smoke_puff",
+   "scene": "res://g3e/fcidade/toon_vfx_godot/addons/toon_vfx/effects/smoke_puff.tscn",
+   "pack": "toon_vfx_godot",
+   "api": "script",
+   "loop": false,
+   "duration": 1.1,
+   "layers": 1,
+   "lights": 0,
+   "uses_depth_texture": false,
+   "uses_screen_texture": false,
+   "source_scene": "toon-vfx-godot/src/toon-vfx-godot-free/toon-vfx/addons/toon_vfx/effects/smoke_puff.tscn",
+   "verify": {
+    "compat": "ok",
+    "coverage_compat": 0.0591,
+    "coverage_forward": 0.0617,
+    "draws_per_fx": 1.0,
+    "draws_per_fx_vendor": 5.0,
+    "prims_per_fx": 22,
+    "count": 20
+   },
+   "kind": "burst",
+   "kind_source": "rule",
+   "place": "hit",
+   "place_source": "rule"
+  }
+ ]
+}

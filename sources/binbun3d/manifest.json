@@ -1,5 +1,7 @@
 {
   "source": "itch:binbun3d",
+  "author": "Binbun",
+  "url": "https://binbun3d.itch.io",
   "fetched": "2026-12-13",
   "items": [
     {
@@ -9,7 +11,8 @@
       "price_usd": 21.24,
       "pay_what_you_want": false,
       "free": false,
-      "files": []
+      "files": [],
+      "author": "Binbun"
     },
     {
       "slug": "effects-collection-vol1",
@@ -18,7 +21,8 @@
       "price_usd": 26.25,
       "pay_what_you_want": false,
       "free": false,
-      "files": []
+      "files": [],
+      "author": "Binbun"
     },
     {
       "slug": "retro-runic-fx",
@@ -36,7 +40,8 @@
           "sha256": "0f4c49d88ecf5fa5a10f508344cb05b0985e9996dc6620620c68390a1fbbdf7e",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "retro-magic-fx",
@@ -54,7 +59,8 @@
           "sha256": "d59172a973dedba13782e4616fb17ef2215d0f5d788b398d60a4c75fb5800e4b",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "retro-flame-fx",
@@ -72,7 +78,8 @@
           "sha256": "e0002306780ff679670e43014f54cb88f939edb334f442709bf5ac8a0b271b52",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "retro-digital-fx",
@@ -90,7 +97,8 @@
           "sha256": "d9ad76fbcd33e7875410b19d74bfe681a7fa89296900c40391138b295638a2f3",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "retro-battle-fx",
@@ -108,7 +116,8 @@
           "sha256": "748d82e6e7a6c95f154cc1d2990cd30d6741633887bad2818bbb9c6836f8cd11",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "explosion-fx",
@@ -126,7 +135,8 @@
           "sha256": "96e9b75b83a327aca4ee747deb2d7dc1190a157b53c942838952c8926e6c0980",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "battle-fx",
@@ -144,7 +154,8 @@
           "sha256": "ab59a829ff06e2e71935975d563d009d3999beddde27a6b2dcf08800e54c9b84",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "dark-magic-fx",
@@ -162,7 +173,8 @@
           "sha256": "1678751904004828b7e8dc5ea46aa9237872699cecc5b8b8ca8bf76aebb1390f",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "electric-fx",
@@ -180,7 +192,8 @@
           "sha256": "f3e642ab22e0e97298ec63c34afd6d20cc07729874546ba6e24c01bd0d353ab1",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "status-fx",
@@ -198,7 +211,8 @@
           "sha256": "7abc724ad9e1ae6c56508485526058d15ead0a914b7bb23eb2762df5f07e657e",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "elemental-magic-fx",
@@ -216,7 +230,8 @@
           "sha256": "8c1c8f33b89b8b9333024af796a6dfecdb2dbdcf0f7352df89da0e24081b69f3",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "frosted-glass",
@@ -234,7 +249,8 @@
           "sha256": "5031aa1d9180cbd299e8e6cab5fd03a3400d7ac17674cf722155f3232f3bd5fc",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "flame-fx",
@@ -252,7 +268,8 @@
           "sha256": "ecac4ed63cb7827a10c2038ce51a2793a341066450e0a3c6b485fdcaa7258153",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "hit-fx",
@@ -270,7 +287,8 @@
           "sha256": "65ddccb28c77c53d1e196e6fc86cff58e60811e2ce1783875332aef7581f584b",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "hologram-fx",
@@ -288,7 +306,8 @@
           "sha256": "06169805d14703e3afde6a80f865eba9b928b63094106af4b22af5ab75713807",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "loot-vfx",
@@ -306,7 +325,8 @@
           "sha256": "17fa873ae726d252b380086f2538be5534b1e2fbe1d35c88e843082a27d60a68",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-card-fx",
@@ -324,7 +344,8 @@
           "sha256": "b3c8d0fdae19f11f2466ab797130fd3489577b23e2acf8433bf78c5a398a6080",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "beam-vfx",
@@ -342,7 +363,8 @@
           "sha256": "02d7ca34cdb6ec05bae90ff4949bf7b3a719722cb6c2dd2cb15f6b6c2235e744",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-portal-vfx",
@@ -360,7 +382,8 @@
           "sha256": "224a8019146315f39ab4d5f9a10100809cbfb36f81580bcf1f8022cc5c2a3d25",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "magic-orb-vfx",
@@ -378,7 +401,8 @@
           "sha256": "619f1a6e452bd1a8a1bbce1f8d7261ddb72ac221521140b6d479fcaa7b67e996",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "magic-area-vfx",
@@ -396,7 +420,8 @@
           "sha256": "094d26438e12d7fead819e1c9b6d0e07238b5faf0fbbcaf39033c3516f8726dc",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "magic-projectiles-vfx",
@@ -414,7 +439,8 @@
           "sha256": "821fdada7d111bc05a0014734b3b76af3a40b84e568372ad47ddc8990bcde78d",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "smoke-vfx",
@@ -423,7 +449,8 @@
       "price_usd": 4.49,
       "pay_what_you_want": false,
       "free": false,
-      "files": []
+      "files": [],
+      "author": "Binbun"
     },
     {
       "slug": "ice-vfx",
@@ -441,7 +468,8 @@
           "sha256": "b2d209f62576ec6587b318de380531a450ceeea2de24c10f4bd53171faf3e754",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "fluid-glass-ui",
@@ -459,7 +487,8 @@
           "sha256": "6e0f465b2e2cee9b7361dfe849eeee00bb68326600ad83f14f2e557140259bc7",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "poison-vfx",
@@ -477,7 +506,8 @@
           "sha256": "d56a5b8043f06f75c60ad31c6c989ed2feeb0e2d6fa954553351fda8c9755b1b",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-water-shader",
@@ -503,7 +533,8 @@
           "sha256": "872fe729642546f52056a8665080962270c1de6dff04f4e79bfad5169a16014a",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "muzzle-flash-vfx",
@@ -521,7 +552,8 @@
           "sha256": "58349d3f578caa5e9723b21b2ccf30f07a7913b9c3c2d47891cac722b942ca31",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-grass",
@@ -539,7 +571,8 @@
           "sha256": "49603c3da773708108c2bbd8937c4caff0447c9a3d775ffd75d65dba3517f060",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "impact-vfx",
@@ -557,7 +590,8 @@
           "sha256": "be3d67d93fa005cd6cd32eb6463b8adf8c320103d40fbe57be84d3774fb17756",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-ultimate-toon-shader",
@@ -575,7 +609,8 @@
           "sha256": "5a4b56e6b83e400ac5273d8477264df2ee97828f425c708b58b45528f71cf7d4",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-skies",
@@ -593,7 +628,8 @@
           "sha256": "2550d3abe6be08c9c0dd55a424ce1dd96d463f512e6567916a824630136a3895",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "fire",
@@ -611,7 +647,8 @@
           "sha256": "3dcb1dfe055cf1d3266f4e0c150fca93fc7e62112c9665f297fa79a63c8ad536",
           "kind": "page"
         }
-      ]
+      ],
+      "author": "Binbun"
     },
     {
       "slug": "godot-modular-transitions",
@@ -629,7 +666,8 @@
           "sha256": "ca6cb88ab4dfe088fadc4cd9e8f3b475cf03ebc861b34c01b7eeab5f9feb3dc0",
           "kind": "download"
         }
-      ]
+      ],
+      "author": "Binbun"
     }
   ]
 }

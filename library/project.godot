@@ -18,3 +18,9 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
 textures/vram_compression/import_s3tc_bptc=true
+
+[editor]
+
+; scenes stay text in the packs: their res:// paths resolve in any project (binary scenes refer by uid, and a mounted
+; pack never registers its uids)
+export/convert_text_resources_to_binary=false

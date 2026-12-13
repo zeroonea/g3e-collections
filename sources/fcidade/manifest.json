@@ -1,0 +1,27 @@
+{
+  "source": "itch:fcidade",
+  "author": "Francisco Cidade",
+  "url": "https://fcidade.itch.io",
+  "fetched": "2026-12-13",
+  "items": [
+    {
+      "slug": "toon-vfx-godot",
+      "url": "https://fcidade.itch.io/toon-vfx-godot",
+      "title": "Toon VFX for Godot - 30 Particle Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21132969",
+          "label": "Toon VFX for Godot 1.0.1 - free, 3 effects (Godot project)",
+          "file": "toon-vfx-godot-free.zip",
+          "bytes": 202290,
+          "sha256": "d88a46c12d52d2bee71ad6b4cfe49b5677297cf2a1dcd29015f53da993674480",
+          "kind": "download"
+        }
+      ],
+      "author": "Francisco Cidade"
+    }
+  ]
+}

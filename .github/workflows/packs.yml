@@ -1,8 +1,8 @@
 name: Effect packs
 
-# Builds the resource packs (one per source and platform) + index.json from library/ and publishes them as the
-# release `packs-<date>-<sha>` and the rolling release `packs-latest` (g3e-client reads packs-latest/index.json).
-# Runs when the normalized library, the kinds table or the pack builder changes.
+# Builds the resource packs (one per source and platform) + index.json from library/ and puts them into the ONE
+# rolling release `packs-latest` (g3e-client reads packs-latest/index.json). No versioned copies, no artifacts.
+# Runner: repo variable G3E_RUNNER (`g3e-macos` = the Mac mini, ci/runner/mac-setup.sh); unset = GitHub's ubuntu.
 
 on:
   push:
@@ -11,6 +11,7 @@ on:
       - "library/**"
       - "kinds.json"
       - "ci/build_packs.py"
+      - "ci/publish.sh"
       - ".github/workflows/packs.yml"
   workflow_dispatch:
 
@@ -26,39 +27,34 @@ env:
 
 jobs:
   packs:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.G3E_RUNNER || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Cache Godot + templates
         id: godot-cache
+        if: runner.environment == 'github-hosted'   # the Mac keeps ~/godot-dl between runs
         uses: actions/cache@v4
         with:
           path: ~/godot-dl
-          key: godot-${{ env.GODOT_VERSION }}-g3e-v1
+          key: godot-${{ env.GODOT_VERSION }}-g3e-${{ runner.os }}-v2
 
-      - name: Download Godot + templates
-        if: steps.godot-cache.outputs.cache-hit != 'true'
-        run: ci/get_godot.sh
-
-      - name: Install templates
+      - name: Godot + templates
         run: |
-          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          mkdir -p "$dest" && cp ~/godot-dl/templates/* "$dest/"
+          if [ "$(cat ~/godot-dl/templates/version.txt 2>/dev/null)" != "${GODOT_VERSION}.stable" ] || [ ! -x ~/godot-dl/godot ]; then
+            bash ci/get_godot.sh
+          fi
+          bash ci/install_templates.sh
 
       - name: Build packs
         run: |
-          echo "TAG=packs-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
-          python3 ci/build_packs.py --godot ~/godot-dl/godot --out dist --tag "packs-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}"
+          rm -rf dist
+          python3 ci/build_packs.py --godot ~/godot-dl/godot --out dist --tag "packs-latest@${GITHUB_SHA::7}"
           ls -l dist
 
-      - name: Publish
+      - name: Publish to packs-latest
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" dist/* --prerelease --latest=false --target "$GITHUB_SHA" \
-            --title "Effect packs $TAG" --notes "Resource packs + index.json built from ${GITHUB_SHA::7}."
-          gh release delete packs-latest --yes --cleanup-tag || true
-          gh release create packs-latest dist/* --prerelease --latest=false --target "$GITHUB_SHA" \
-            --title "Effect packs (latest)" \
-            --notes "Rolling: the packs g3e-client loads (index.json + g3e-<source>-<platform>.pck). Same files as $TAG."
+          bash ci/publish.sh packs-latest "Effect packs (latest)" \
+            "The packs g3e-client loads: index.json + g3e-<source>-<platform>.pck. Built from ${GITHUB_SHA::7}." dist/*
