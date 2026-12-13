@@ -10,16 +10,23 @@ library with one catalogue, plus **g3e-client**, an Android / desktop app to vie
 | `library/project.godot` | the packer project CI exports the resource packs from |
 | `kinds.json` | effect KINDS (burst, projectile, beam, area, aura, ...) → the client STAGE that shows each, + the rules that classify effects |
 | `client/` | g3e-client (Godot 4.7) |
-| `ci/` | `build_packs.py` (packs + `index.json`), `get_godot.sh` |
+| `ci/` | `build_packs.py` (packs + `index.json`), `engine/` (slim Android engine), `get_godot.sh` |
 
 ## Releases
 
 * **`packs-latest`** (and `packs-<date>-<sha>`): `index.json` + `g3e-<source>-android.pck` / `-desktop.pck`. Built by
   `.github/workflows/packs.yml` whenever `library/` or `kinds.json` changes. g3e-client downloads them, caches them by
   sha256 and mounts them with `ProjectSettings.load_resource_pack`, so a new effect needs no new app.
-* **`client-v<n>`** (Latest) and **`client-latest`**: the g3e-client APK, built by `.github/workflows/client.yml`
-  whenever `client/` changes. Install it on Android (allow unknown sources). Every build is signed with the same key,
-  so updates install over the old app.
+* **`client-v<n>`** (Latest) and **`client-latest`**: the g3e-client APKs, built by `.github/workflows/client.yml`
+  whenever `client/` changes.
+  * `g3e-client.apk` is arm64, for phones. `g3e-client-x86_64.apk` is for emulators.
+  * Install on Android (allow unknown sources). Every build is signed with the same key, so updates install over the
+    old app.
+  * Each APK carries g3e's **slim engine** (`ci/engine/`): Godot compiled from the build profile
+    `g3e_android.gdbuild`, without Vulkan, XR, navigation, 2D physics, video / audio codecs, unused image formats and
+    network modules, `optimize=size`, one CPU type per APK.
+  * The engine is kept as the release `engine-<version>-<hash>-<arch>` and is compiled again only when `ci/engine/`
+    changes.
 
 ## What normalize does to a source
 

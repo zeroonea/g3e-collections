@@ -6,3 +6,6 @@ sources/*/*/src/
 library/export_presets.cfg
 **/.harness/
 dist/
+
+# slim engine builds
+build/
