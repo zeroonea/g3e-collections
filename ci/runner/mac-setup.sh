@@ -26,7 +26,8 @@ command -v brew >/dev/null || { echo "Homebrew missing: https://brew.sh"; exit 1
 brew list gh >/dev/null 2>&1 || brew install gh
 brew list openjdk@17 >/dev/null 2>&1 || brew install openjdk@17
 JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
-python3 -m SCons --version >/dev/null 2>&1 || python3 -m pip install --user --break-system-packages scons
+# Apple's python3 (3.9, old pip) rejects --break-system-packages; brew's python needs it
+python3 -m SCons --version >/dev/null 2>&1 || python3 -m pip install --user scons   || python3 -m pip install --user --break-system-packages scons
 
 # Android SDK (shared with GOE's runner when it is there already)
 if [ ! -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
