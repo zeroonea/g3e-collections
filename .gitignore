@@ -1,0 +1,8 @@
+# unpacked archives: the zips next to them are the source of truth
+sources/*/*/src/
+# Godot caches and generated files
+.godot/
+*.uid
+library/export_presets.cfg
+**/.harness/
+dist/

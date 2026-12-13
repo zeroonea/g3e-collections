@@ -1,0 +1,315 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/shader/projectile_side.gdshader" id="1_1x73g"]
+[ext_resource type="Script" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/script/VFXPixelProjectileBB.gd" id="1_ddlo3"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/shader/projectile_front.gdshader" id="2_bw1m6"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/shader/spark.gdshader" id="3_fl1pn"]
+[ext_resource type="Script" path="res://g3e/binbun3d/_common/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="5_ok1w5"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bw1m6"]
+seed = 1
+frequency = 0.03
+fractal_type = 2
+fractal_octaves = 1
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1x73g"]
+width = 64
+height = 64
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_bw1m6")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6xwak"]
+render_priority = 0
+shader = ExtResource("1_1x73g")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1x73g")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0.5, 0)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(2, 1)
+shader_parameter/pixel_mult = 1.0
+shader_parameter/center_offset = 0.4999999571587799
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_85c6a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1x73g"]
+render_priority = 0
+shader = ExtResource("2_bw1m6")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_1x73g")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0.5, 0)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(2, 1)
+shader_parameter/pixel_mult = 1.0
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_1x73g"]
+orientation = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bw1m6"]
+render_priority = 0
+shader = ExtResource("3_fl1pn")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/pixel_scale = 16
+shader_parameter/pixel_mult = 0.25
+
+[sub_resource type="Curve" id="Curve_ddlo3"]
+_data = [Vector2(0, 1), 0.0, -6.926935, 0, 0, Vector2(0.5262158, 0), 0.0, 0.089788765, 0, 0, Vector2(1, 1), 2.2418525, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fl1pn"]
+curve = SubResource("Curve_ddlo3")
+
+[sub_resource type="Curve" id="Curve_fl1pn"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(0.41907296, 0.54668677), 0.0, 0.0, 0, 0, Vector2(0.69490886, -0.42921686), 0.0, 0.0, 0, 0, Vector2(1, 0.031626463), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_ok1w5"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.24810031, -0.59186745), 0.0, 0.0, 0, 0, Vector2(0.7291033, 0.44728917), 0.0, 0.0, 0, 0, Vector2(1, -0.013554215), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Curve" id="Curve_guyuo"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4601064, -0.75451803), 0.0, 0.0, 0, 0, Vector2(0.70630705, 0.30346382), 0.0, 0.0, 0, 0, Vector2(1, -0.013554215), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_bw1m6"]
+curve_x = SubResource("Curve_fl1pn")
+curve_y = SubResource("Curve_ok1w5")
+curve_z = SubResource("Curve_guyuo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bw1m6"]
+emission_shape_scale = Vector3(2, 1, 1)
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 20.0
+initial_velocity_min = -2.0
+initial_velocity_max = -0.5
+directional_velocity_min = -1.0000161
+directional_velocity_max = 0.9999839
+directional_velocity_curve = SubResource("CurveXYZTexture_bw1m6")
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_fl1pn")
+
+[sub_resource type="QuadMesh" id="QuadMesh_bw1m6"]
+size = Vector2(0.25, 0.25)
+
+[sub_resource type="Animation" id="Animation_ddlo3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Side:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Front:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sparks:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ok1w5"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Side:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Front:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sparks:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fl1pn"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Side:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Front:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sparks:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ddlo3"]
+_data = {
+&"RESET": SubResource("Animation_ddlo3"),
+&"close": SubResource("Animation_ok1w5"),
+&"open": SubResource("Animation_fl1pn")
+}
+
+[node name="ProjectileVFX_01" type="Node3D" unique_id=700605434]
+script = ExtResource("1_ddlo3")
+primary_color = Color(1, 0.8509804, 0.5254902, 1)
+secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+emission = 2.0
+light_color = Color(1, 0.8509804, 0.5254902, 1)
+noise_texture = SubResource("NoiseTexture2D_1x73g")
+noise_scroll = Vector2(0.5, 0)
+
+[node name="Side" type="MeshInstance3D" parent="." unique_id=457997363]
+cast_shadow = 0
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_6xwak")
+mesh = SubResource("QuadMesh_85c6a")
+
+[node name="Front" type="MeshInstance3D" parent="." unique_id=747187216]
+cast_shadow = 0
+sorting_offset = -1.0
+material_override = SubResource("ShaderMaterial_1x73g")
+mesh = SubResource("QuadMesh_1x73g")
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=219397870]
+cast_shadow = 0
+material_override = SubResource("ShaderMaterial_bw1m6")
+amount = 16
+transform_align = 1
+transform_align_channel_filter = 1
+process_material = SubResource("ParticleProcessMaterial_bw1m6")
+draw_pass_1 = SubResource("QuadMesh_bw1m6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=745161226]
+libraries/ = SubResource("AnimationLibrary_ddlo3")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1359000729]
+
+[node name="VFXOmniLightBB" type="OmniLight3D" parent="." unique_id=555260147]
+light_color = Color(1, 0.8509804, 0.5254902, 1)
+light_energy = 4.0
+script = ExtResource("5_ok1w5")
+vfx_light_energy = 4.0
+metadata/_custom_type_script = "uid://bwmucxp58uvvt"

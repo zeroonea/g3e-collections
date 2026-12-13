@@ -1,0 +1,83 @@
+name: g3e-client APK
+
+# Builds the g3e-client APK when its source changes and publishes it as the release `client-v<build>` (marked
+# Latest) and the rolling `client-latest`. Signed with the one release key (secrets G3E_KEYSTORE_*), so a new APK
+# installs over the old one.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "client/**"
+      - "ci/get_godot.sh"
+      - ".github/workflows/client.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Godot + templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-dl
+          key: godot-${{ env.GODOT_VERSION }}-g3e-v1
+
+      - name: Download Godot + templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: ci/get_godot.sh
+
+      - name: Install templates
+        run: |
+          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest" && cp ~/godot-dl/templates/* "$dest/"
+
+      - name: Export APK
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ runner.temp }}/release.p12
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.G3E_KEY_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.G3E_KEYSTORE_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.G3E_KEYSTORE_B64 }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE_B64" || { echo "G3E_KEYSTORE_B64 secret missing"; exit 1; }
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          BUILD="$GITHUB_RUN_NUMBER"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          sed -i "s/^version\/code=.*/version\/code=${BUILD}/; s/^version\/name=.*/version\/name=\"0.1.${BUILD}\"/" client/export_presets.cfg
+          mkdir -p dist
+          ~/godot-dl/godot --headless --path client --import
+          ~/godot-dl/godot --headless --path client --export-release Android ../dist/g3e-client.apk
+          test -s dist/g3e-client.apk
+          rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          ls -l dist
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/g3e-client.apk "dist/g3e-client-v${BUILD}.apk"
+          gh release create "client-v${BUILD}" "dist/g3e-client-v${BUILD}.apk" --latest --target "$GITHUB_SHA" \
+            --title "g3e-client v0.1.${BUILD}" \
+            --notes "Built from ${GITHUB_SHA::7}. Install on Android (allow unknown sources); it downloads the effect packs from the packs-latest release."
+          gh release delete client-latest --yes --cleanup-tag || true
+          gh release create client-latest dist/g3e-client.apk --prerelease --latest=false --target "$GITHUB_SHA" \
+            --title "g3e-client (latest build)" --notes "Rolling: same APK as client-v${BUILD}."

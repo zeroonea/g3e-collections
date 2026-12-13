@@ -1,0 +1,239 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Material" path="res://g3e/binbun3d/ice_vfx/BinbunVFX/ice_effects/src/material/ice_ball/ice_ball_02/ice_ball_02_surface.tres" id="1_iermf"]
+[ext_resource type="Script" path="res://g3e/binbun3d/ice_vfx/BinbunVFX/shared/script/vfx_controller.gd" id="1_sfcmh"]
+[ext_resource type="Material" path="res://g3e/binbun3d/ice_vfx/BinbunVFX/ice_effects/src/material/ice_ball/ice_ball_02/ice_ball_02_core.tres" id="2_iermf"]
+[ext_resource type="Material" path="res://g3e/binbun3d/ice_vfx/BinbunVFX/ice_effects/src/material/ice_ball/ice_ball_02/ice_ball_02_mist.tres" id="3_iermf"]
+[ext_resource type="Script" path="res://g3e/binbun3d/ice_vfx/BinbunVFX/shared/script/vfx_light.gd" id="5_meho8"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_iermf"]
+radius = 0.8
+height = 1.6
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_sfcmh"]
+radial_segments = 32
+rings = 16
+
+[sub_resource type="Curve" id="Curve_7q5lh"]
+_data = [Vector2(0, 0), 0.0, 11.3079, 0, 0, Vector2(0.279412, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.66742, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_sfcmh"]
+curve = SubResource("Curve_7q5lh")
+
+[sub_resource type="Gradient" id="Gradient_ncne8"]
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_meho8"]
+gradient = SubResource("Gradient_ncne8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sfcmh"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+gravity = Vector3(0, 0, 0)
+color_initial_ramp = SubResource("GradientTexture1D_meho8")
+alpha_curve = SubResource("CurveTexture_sfcmh")
+
+[sub_resource type="QuadMesh" id="QuadMesh_meho8"]
+size = Vector2(1.5, 1.5)
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="Animation" id="Animation_whs2f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Surface:material_override:shader_parameter/alpha_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Core:material_override:shader_parameter/alpha_multiplier")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mist:material_override:shader_parameter/alpha_multiplier")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light:light_multiplier")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_0d54n"]
+resource_name = "main"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Surface:material_override:shader_parameter/alpha_multiplier")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Core:material_override:shader_parameter/alpha_multiplier")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mist:material_override:shader_parameter/alpha_multiplier")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light:light_multiplier")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_rvsd0"]
+resource_name = "oneshot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Surface:material_override:shader_parameter/alpha_multiplier")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Core:material_override:shader_parameter/alpha_multiplier")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 2, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mist:material_override:shader_parameter/alpha_multiplier")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Light:light_multiplier")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.33, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b8lnq"]
+_data = {
+&"RESET": SubResource("Animation_whs2f"),
+&"main": SubResource("Animation_0d54n"),
+&"oneshot": SubResource("Animation_rvsd0")
+}
+
+[node name="IceBallVFX_02" type="Node3D"]
+script = ExtResource("1_sfcmh")
+reset_particles = false
+primary_color = Color(1, 1, 1, 1)
+secondary_color = Color(0.443137, 1, 0.917647, 1)
+tertiary_color = Color(0.5056, 0.58624, 0.64, 1)
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+sorting_offset = -0.5
+material_override = ExtResource("1_iermf")
+mesh = SubResource("SphereMesh_iermf")
+
+[node name="Core" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = ExtResource("2_iermf")
+mesh = SubResource("SphereMesh_sfcmh")
+
+[node name="Mist" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+sorting_offset = -1.0
+material_override = ExtResource("3_iermf")
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_sfcmh")
+draw_pass_1 = SubResource("QuadMesh_meho8")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.443137, 1, 0.917647, 1)
+light_energy = 2.0
+script = ExtResource("5_meho8")
+metadata/_custom_type_script = "uid://bdk8hhttligw"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_b8lnq")
+}

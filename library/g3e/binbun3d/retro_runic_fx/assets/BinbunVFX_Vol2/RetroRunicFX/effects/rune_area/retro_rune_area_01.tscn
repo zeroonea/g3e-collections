@@ -1,0 +1,400 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_runic_fx/assets/BinbunVFX_Vol2/RetroRunicFX/shader/polygon.gdshader" id="1_gcqsc"]
+[ext_resource type="Script" path="res://g3e/binbun3d/retro_runic_fx/assets/BinbunVFX_Vol2/RetroRunicFX/script/VFXRetroRuneAreaBB.gd" id="1_od2qe"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_runic_fx/assets/BinbunVFX_Vol2/RetroRunicFX/shader/pillar.gdshader" id="2_ynl8o"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_runic_fx/assets/BinbunVFX_Vol2/RetroRunicFX/shader/glow.gdshader" id="3_od2qe"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_runic_fx/assets/BinbunVFX_Vol2/RetroRunicFX/shader/rune.gdshader" id="4_ctap4"]
+[ext_resource type="Script" path="res://g3e/binbun3d/_common/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="5_ynl8o"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_yx0mw"]
+frequency = 0.02
+fractal_type = 2
+fractal_octaves = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5f2q1"]
+width = 128
+height = 128
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_yx0mw")
+seamless = true
+seamless_blend_skirt = 0.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yx0mw"]
+render_priority = 0
+shader = ExtResource("1_gcqsc")
+shader_parameter/primary_color = Color(1, 0.85, 0.5, 1)
+shader_parameter/secondary_color = Color(1, 0.5, 0.2, 1)
+shader_parameter/tertiary_color = Color(0.7, 0.1, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/ring1_radius = 0.9
+shader_parameter/ring2_radius = 0.3
+shader_parameter/star_points = 8
+shader_parameter/star_skip = 2.0
+shader_parameter/star_radius = 0.8
+shader_parameter/star_scroll = 0.4
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_5f2q1")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0, 0.5)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(4, 4)
+shader_parameter/effect_scale_mult = Vector2(1, 1)
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_85c6a"]
+size = Vector2(1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5f2q1"]
+render_priority = 0
+shader = ExtResource("2_ynl8o")
+shader_parameter/primary_color = Color(1, 0.85, 0.5, 1)
+shader_parameter/secondary_color = Color(1, 0.5, 0.2, 1)
+shader_parameter/tertiary_color = Color(0.7, 0.1, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_5f2q1")
+shader_parameter/noise_scale = Vector2(2, 1)
+shader_parameter/noise_scroll = Vector2(0, 0.5)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(3.7699113, 4)
+shader_parameter/effect_scale_mult = Vector2(1, 1)
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_85c6a"]
+top_radius = 1.0
+bottom_radius = 1.0
+radial_segments = 8
+rings = 8
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1setv"]
+render_priority = 0
+shader = ExtResource("3_od2qe")
+shader_parameter/primary_color = Color(1, 0.85, 0.5, 1)
+shader_parameter/secondary_color = Color(1, 0.5, 0.2, 1)
+shader_parameter/tertiary_color = Color(0.7, 0.1, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(4, 4)
+shader_parameter/effect_scale_mult = Vector2(1, 1)
+shader_parameter/open_amount = 1.0
+shader_parameter/proximity_fade_distance = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_n6nyt"]
+size = Vector2(4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_801x3"]
+render_priority = 0
+shader = ExtResource("4_ctap4")
+shader_parameter/primary_color = Color(1, 0.85, 0.5, 1)
+shader_parameter/secondary_color = Color(1, 0.5, 0.2, 1)
+shader_parameter/tertiary_color = Color(0.7, 0.1, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/rune_seed = 0
+shader_parameter/change_rate = 8.0
+shader_parameter/rune_grid = Vector2i(22, 2)
+shader_parameter/rune_size = 0.7
+shader_parameter/rune_scroll = Vector2(0.05, 0)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_5f2q1")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0, 0.5)
+shader_parameter/noise_shape = 1.0
+shader_parameter/wave_frequency = Vector3(4, 3, 3)
+shader_parameter/wave_strength = Vector3(0.1, 0.1, 0.1)
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_step = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(8.168141, 1)
+shader_parameter/effect_scale_mult = Vector2(1, 1)
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_801x3"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.5
+radial_segments = 12
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_rareset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Glow:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RuneRing:material_override:shader_parameter/open_amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_raclose"]
+resource_name = "close"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(2, 0.3),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(2, 0.3),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Glow:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(2, 0.3),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RuneRing:material_override:shader_parameter/open_amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(2, 0.3),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_raopen"]
+resource_name = "open"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygon:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Glow:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("RuneRing:material_override:shader_parameter/open_amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ra"]
+_data = {
+&"RESET": SubResource("Animation_rareset"),
+&"close": SubResource("Animation_raclose"),
+&"open": SubResource("Animation_raopen")
+}
+
+[node name="RetroRuneArea_01" type="Node3D" unique_id=678040398]
+script = ExtResource("1_od2qe")
+primary_color = Color(1, 0.85, 0.5, 1)
+secondary_color = Color(1, 0.5, 0.2, 1)
+tertiary_color = Color(0.7, 0.1, 0, 1)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 1.0
+noise_texture = SubResource("NoiseTexture2D_5f2q1")
+
+[node name="Polygon" type="MeshInstance3D" parent="." unique_id=1498074322]
+cast_shadow = 0
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0.05, 0)
+material_override = SubResource("ShaderMaterial_yx0mw")
+mesh = SubResource("PlaneMesh_85c6a")
+
+[node name="Pillar" type="MeshInstance3D" parent="." unique_id=1187672027]
+cast_shadow = 0
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 0.6, 0, 1, 0)
+material_override = SubResource("ShaderMaterial_5f2q1")
+mesh = SubResource("CylinderMesh_85c6a")
+
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=1062813]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+material_override = SubResource("ShaderMaterial_1setv")
+mesh = SubResource("QuadMesh_n6nyt")
+
+[node name="RuneRing" type="MeshInstance3D" parent="." unique_id=1712087980]
+cast_shadow = 0
+transform = Transform3D(-1.3, 0, -1.9629454e-07, 0, 1, 0, 1.9629454e-07, 0, -1.3, 0, 1, 0)
+material_override = SubResource("ShaderMaterial_801x3")
+mesh = SubResource("CylinderMesh_801x3")
+
+[node name="VFXOmniLightBB" type="OmniLight3D" parent="." unique_id=614568490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 1.0
+vfx_light_energy = 1.0
+script = ExtResource("5_ynl8o")
+metadata/_custom_type_script = "uid://bwmucxp58uvvt"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1944165776]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=131558229]
+libraries/ = SubResource("AnimationLibrary_ra")

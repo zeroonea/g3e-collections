@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_digital_fx/assets/BinbunVFX_Vol2/RetroDigitalFX/shader/scanner.gdshader" id="1_mqx6g"]
+[ext_resource type="Script" path="res://g3e/binbun3d/_common/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="2_6adu5"]
+[ext_resource type="Script" path="res://g3e/binbun3d/retro_digital_fx/assets/BinbunVFX_Vol2/RetroDigitalFX/script/VFXRetroScannerBB.gd" id="3_rscan"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_mqx6g"]
+noise_type = 2
+seed = 5
+frequency = 0.1
+fractal_octaves = 1
+cellular_distance_function = 2
+cellular_jitter = 10.0
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6adu5"]
+width = 64
+height = 64
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_mqx6g")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qru2n"]
+render_priority = 0
+shader = ExtResource("1_mqx6g")
+shader_parameter/primary_color = Color(0.5, 0.85, 1, 1)
+shader_parameter/secondary_color = Color(0.2, 0.5, 1, 1)
+shader_parameter/tertiary_color = Color(0, 0.1, 0.7, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_6adu5")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0.5, 0)
+shader_parameter/noise_shape = 1.0
+shader_parameter/scanner_degrees = 45.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(3, 6)
+shader_parameter/effect_scale_mult = Vector2(2, 2)
+shader_parameter/open_amount = 1.0
+shader_parameter/scanline_strength = 0.1
+shader_parameter/scanline_size = 8.0
+shader_parameter/scanline_scroll = 0.1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_85c6a"]
+center_offset = Vector3(1, 0, 0)
+
+[sub_resource type="Animation" id="Animation_snreset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scanner:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_snclose"]
+resource_name = "close"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scanner:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(2, 0.3),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.7),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_snopen"]
+resource_name = "open"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scanner:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(0.3, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer3D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sn"]
+_data = {
+&"RESET": SubResource("Animation_snreset"),
+&"close": SubResource("Animation_snclose"),
+&"open": SubResource("Animation_snopen")
+}
+
+[node name="RetroScanner_01" type="Node3D" unique_id=1233539761]
+script = ExtResource("3_rscan")
+primary_color = Color(0.5, 0.85, 1, 1)
+secondary_color = Color(0.2, 0.5, 1, 1)
+tertiary_color = Color(0, 0.1, 0.7, 1)
+light_color = Color(0.2, 0.5, 1, 1)
+effect_radius = 3.0
+scanner_degrees = 45.0
+noise_texture = SubResource("NoiseTexture2D_6adu5")
+
+[node name="Scanner" type="MeshInstance3D" parent="." unique_id=1037281810]
+cast_shadow = 0
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.01, 0)
+material_override = SubResource("ShaderMaterial_qru2n")
+mesh = SubResource("PlaneMesh_85c6a")
+
+[node name="VFXOmniLightBB" type="OmniLight3D" parent="." unique_id=401720829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+light_color = Color(0.2, 0.5, 1, 1)
+light_energy = 5.0
+script = ExtResource("2_6adu5")
+metadata/_custom_type_script = "uid://bwmucxp58uvvt"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1027691745]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1584203376]
+libraries/ = SubResource("AnimationLibrary_sn")

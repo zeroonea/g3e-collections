@@ -1,0 +1,20 @@
+; g3e library = the packer project of g3e-collections: every normalized effect under res://g3e/<source>/.
+; ci/build_packs.py imports it and exports one resource pack per source and platform (g3e-<source>-<platform>.pck);
+; g3e-client mounts those packs at runtime (ProjectSettings.load_resource_pack), so the paths stay res://g3e/...
+; Nothing here is run: there is no main scene.
+
+config_version=5
+
+[application]
+
+config/name="g3e library"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[rendering]
+
+; GOE and g3e-client render with GL Compatibility; both texture formats are imported so one library feeds
+; the Android packs (ETC2 / ASTC) and the desktop packs (S3TC / BPTC).
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true

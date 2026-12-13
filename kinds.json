@@ -1,0 +1,34 @@
+{
+ "format": "g3e.kinds/1",
+ "about": "What KIND of effect each catalogue entry is, and which STAGE of g3e-client shows it. classify.py tries the rules in order (regex on the effect id, first match wins; `api` limits a rule to one driver api) and writes `kind` + kind_source: rule into the catalogue; an entry with kind_source: human is never changed. A new kind only needs a row in `kinds` with an existing stage: no client release.",
+ "kinds": {
+  "muzzle":     {"stage": "muzzle",   "label": "Muzzle flash",       "doc": "fired at a gun's muzzle, short and repeated"},
+  "burst":      {"stage": "target",   "label": "Hit / impact / explosion", "doc": "one shot at a target point"},
+  "projectile": {"stage": "flight",   "label": "Projectile",         "doc": "flies from caster to target, loops while flying"},
+  "trail":      {"stage": "flight",   "label": "Trail",              "doc": "follows a moving point"},
+  "beam":       {"stage": "beam",     "label": "Beam / stream",      "doc": "from caster towards a target"},
+  "melee":      {"stage": "swing",    "label": "Slash / swing / claw", "doc": "played at a melee attacker, facing the attack"},
+  "area":       {"stage": "ground",   "label": "Area / rune / portal", "doc": "loops on the ground at a spot"},
+  "fire":       {"stage": "ground",   "label": "Fire",               "doc": "a burning source that loops in place"},
+  "aura":       {"stage": "attached", "label": "Aura / status / shield", "doc": "loops on a moving character"},
+  "cast":       {"stage": "attached", "label": "Cast / charge",      "doc": "on the caster while casting"},
+  "pickup":     {"stage": "pickup",   "label": "Loot / pickup",      "doc": "on an item lying on the ground"},
+  "other":      {"stage": "free",     "label": "Other",              "doc": "no rule matched: centred, orbit the camera"}
+ },
+ "rules": [
+  {"match": "muzzle|(big|short|wide)_flash",                       "kind": "muzzle"},
+  {"match": "orb_flash",                                           "kind": "burst"},
+  {"match": "beam|flamethrower|scanner|laser",                     "kind": "beam"},
+  {"match": "trail",                                               "kind": "trail"},
+  {"match": "projectile|javelin|_wave_|flameball|_ball|ball_|orb", "kind": "projectile"},
+  {"match": "slash|swing|claw",                                    "kind": "melee"},
+  {"match": "loot",                                                "kind": "pickup"},
+  {"match": "cast|charge",                                         "kind": "cast"},
+  {"match": "status|shield|stink|aura|buff|hologram",              "kind": "aura"},
+  {"match": "area|rune|portal|vortex|pillar|ripple|digi_core|screen", "kind": "area"},
+  {"match": "fire|flame",                                          "kind": "fire"},
+  {"match": "hit|impact|explosion|blast|zap|nuke|bits|mark|shatter|spark", "kind": "burst"},
+  {"match": ".*", "api": "controller",                             "kind": "burst"},
+  {"match": ".*",                                                  "kind": "other"}
+ ]
+}

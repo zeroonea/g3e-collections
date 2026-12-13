@@ -1,0 +1,635 @@
+{
+  "source": "itch:binbun3d",
+  "fetched": "2026-12-13",
+  "items": [
+    {
+      "slug": "effects-collection-vol2",
+      "url": "https://binbun3d.itch.io/effects-collection-vol2",
+      "title": "Binbun Effects Collection Vol.2",
+      "price_usd": 21.24,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": []
+    },
+    {
+      "slug": "effects-collection-vol1",
+      "url": "https://binbun3d.itch.io/effects-collection-vol1",
+      "title": "Godot Effects Collection Vol. 1",
+      "price_usd": 26.25,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": []
+    },
+    {
+      "slug": "retro-runic-fx",
+      "url": "https://binbun3d.itch.io/retro-runic-fx",
+      "title": "Retro Runic FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21053693",
+          "label": "Free",
+          "file": "retro_runic_fx_free.zip",
+          "bytes": 4111210,
+          "sha256": "0f4c49d88ecf5fa5a10f508344cb05b0985e9996dc6620620c68390a1fbbdf7e",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "retro-magic-fx",
+      "url": "https://binbun3d.itch.io/retro-magic-fx",
+      "title": "Retro Magic FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21053984",
+          "label": "Free",
+          "file": "retro_magic_fx_free.zip",
+          "bytes": 3670298,
+          "sha256": "d59172a973dedba13782e4616fb17ef2215d0f5d788b398d60a4c75fb5800e4b",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "retro-flame-fx",
+      "url": "https://binbun3d.itch.io/retro-flame-fx",
+      "title": "Retro Flame FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21054349",
+          "label": "Free",
+          "file": "retro_flame_fx_free.zip",
+          "bytes": 3319383,
+          "sha256": "e0002306780ff679670e43014f54cb88f939edb334f442709bf5ac8a0b271b52",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "retro-digital-fx",
+      "url": "https://binbun3d.itch.io/retro-digital-fx",
+      "title": "Retro Digital FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21054796",
+          "label": "Free",
+          "file": "retro_digital_fx_free.zip",
+          "bytes": 3898874,
+          "sha256": "d9ad76fbcd33e7875410b19d74bfe681a7fa89296900c40391138b295638a2f3",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "retro-battle-fx",
+      "url": "https://binbun3d.itch.io/retro-battle-fx",
+      "title": "Retro Battle FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "21055133",
+          "label": "Free",
+          "file": "retro_battle_fx_free.zip",
+          "bytes": 3221278,
+          "sha256": "748d82e6e7a6c95f154cc1d2990cd30d6741633887bad2818bbb9c6836f8cd11",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "explosion-fx",
+      "url": "https://binbun3d.itch.io/explosion-fx",
+      "title": "Explosion FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17441883",
+          "label": "Free",
+          "file": "ExplosionFXFree.zip",
+          "bytes": 999784,
+          "sha256": "96e9b75b83a327aca4ee747deb2d7dc1190a157b53c942838952c8926e6c0980",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "battle-fx",
+      "url": "https://binbun3d.itch.io/battle-fx",
+      "title": "Battle FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17352657",
+          "label": "Free",
+          "file": "BattleFXFree.zip",
+          "bytes": 1009313,
+          "sha256": "ab59a829ff06e2e71935975d563d009d3999beddde27a6b2dcf08800e54c9b84",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "dark-magic-fx",
+      "url": "https://binbun3d.itch.io/dark-magic-fx",
+      "title": "Dark Magic FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17326226",
+          "label": "Free",
+          "file": "DarkMagicFXFree.zip",
+          "bytes": 1004974,
+          "sha256": "1678751904004828b7e8dc5ea46aa9237872699cecc5b8b8ca8bf76aebb1390f",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "electric-fx",
+      "url": "https://binbun3d.itch.io/electric-fx",
+      "title": "Electric FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17232958",
+          "label": "Free",
+          "file": "ElectricFXFree.zip",
+          "bytes": 2108594,
+          "sha256": "f3e642ab22e0e97298ec63c34afd6d20cc07729874546ba6e24c01bd0d353ab1",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "status-fx",
+      "url": "https://binbun3d.itch.io/status-fx",
+      "title": "Status FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17095589",
+          "label": "Free",
+          "file": "StatusFXFree.zip",
+          "bytes": 1668788,
+          "sha256": "7abc724ad9e1ae6c56508485526058d15ead0a914b7bb23eb2762df5f07e657e",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "elemental-magic-fx",
+      "url": "https://binbun3d.itch.io/elemental-magic-fx",
+      "title": "Elemental Magic FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17001055",
+          "label": "Free",
+          "file": "ElementalMagicFXFree.zip",
+          "bytes": 938922,
+          "sha256": "8c1c8f33b89b8b9333024af796a6dfecdb2dbdcf0f7352df89da0e24081b69f3",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "frosted-glass",
+      "url": "https://binbun3d.itch.io/frosted-glass",
+      "title": "Frosted Glass - Godot 3D Shader",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16972451",
+          "label": "Frosted Glass Free",
+          "file": "FrostedGlassFXFree.zip",
+          "bytes": 4610,
+          "sha256": "5031aa1d9180cbd299e8e6cab5fd03a3400d7ac17674cf722155f3232f3bd5fc",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "flame-fx",
+      "url": "https://binbun3d.itch.io/flame-fx",
+      "title": "Flame FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16942745",
+          "label": "Flame FX Free",
+          "file": "FlameFXFree.zip",
+          "bytes": 987865,
+          "sha256": "ecac4ed63cb7827a10c2038ce51a2793a341066450e0a3c6b485fdcaa7258153",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "hit-fx",
+      "url": "https://binbun3d.itch.io/hit-fx",
+      "title": "Hit FX - Godot 3D Effects",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16948810",
+          "label": "Hit FX Free",
+          "file": "HitFXFree.zip",
+          "bytes": 40460,
+          "sha256": "65ddccb28c77c53d1e196e6fc86cff58e60811e2ce1783875332aef7581f584b",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "hologram-fx",
+      "url": "https://binbun3d.itch.io/hologram-fx",
+      "title": "Godot Hologram FX",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16856689",
+          "label": "Hologram FX",
+          "file": "GodotHologramFXSource.zip",
+          "bytes": 4961,
+          "sha256": "06169805d14703e3afde6a80f865eba9b928b63094106af4b22af5ab75713807",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "loot-vfx",
+      "url": "https://binbun3d.itch.io/loot-vfx",
+      "title": "Loot VFX - Godot 3D",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16814052",
+          "label": "Loot VFX",
+          "file": "GodotLootVFX.zip",
+          "bytes": 60904,
+          "sha256": "17fa873ae726d252b380086f2538be5534b1e2fbe1d35c88e843082a27d60a68",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "godot-card-fx",
+      "url": "https://binbun3d.itch.io/godot-card-fx",
+      "title": "Godot Card FX",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16793594",
+          "label": "Card FX Source",
+          "file": "GodotCardFXSource.zip",
+          "bytes": 5238,
+          "sha256": "b3c8d0fdae19f11f2466ab797130fd3489577b23e2acf8433bf78c5a398a6080",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "beam-vfx",
+      "url": "https://binbun3d.itch.io/beam-vfx",
+      "title": "Beam VFX - Godot 3D",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16907096",
+          "label": "Free",
+          "file": "GodotBeamVFXFree.zip",
+          "bytes": 13680,
+          "sha256": "02d7ca34cdb6ec05bae90ff4949bf7b3a719722cb6c2dd2cb15f6b6c2235e744",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "godot-portal-vfx",
+      "url": "https://binbun3d.itch.io/godot-portal-vfx",
+      "title": "Portal VFX - Godot 3D",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16691298",
+          "label": "Free",
+          "file": "PortalVFX.zip",
+          "bytes": 28294,
+          "sha256": "224a8019146315f39ab4d5f9a10100809cbfb36f81580bcf1f8022cc5c2a3d25",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "magic-orb-vfx",
+      "url": "https://binbun3d.itch.io/magic-orb-vfx",
+      "title": "Magic Orb VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16281449",
+          "label": "Demo",
+          "file": "Demo.zip",
+          "bytes": 151873,
+          "sha256": "619f1a6e452bd1a8a1bbce1f8d7261ddb72ac221521140b6d479fcaa7b67e996",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "magic-area-vfx",
+      "url": "https://binbun3d.itch.io/magic-area-vfx",
+      "title": "Magic Area VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16260295",
+          "label": "Demo",
+          "file": "MagicAreaVFX_Demo.zip",
+          "bytes": 22270,
+          "sha256": "094d26438e12d7fead819e1c9b6d0e07238b5faf0fbbcaf39033c3516f8726dc",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "magic-projectiles-vfx",
+      "url": "https://binbun3d.itch.io/magic-projectiles-vfx",
+      "title": "Magic Projectiles VFX - Godot 3D",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16367734",
+          "label": "MagicProjectilesVFX.zip",
+          "file": "MagicProjectilesVFX.zip",
+          "bytes": 116107,
+          "sha256": "821fdada7d111bc05a0014734b3b76af3a40b84e568372ad47ddc8990bcde78d",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "smoke-vfx",
+      "url": "https://binbun3d.itch.io/smoke-vfx",
+      "title": "Godot Smoke VFX",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": []
+    },
+    {
+      "slug": "ice-vfx",
+      "url": "https://binbun3d.itch.io/ice-vfx",
+      "title": "Ice VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16428048",
+          "label": "Demo",
+          "file": "GodotIceVFXDemo.zip",
+          "bytes": 33465,
+          "sha256": "b2d209f62576ec6587b318de380531a450ceeea2de24c10f4bd53171faf3e754",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "fluid-glass-ui",
+      "url": "https://binbun3d.itch.io/fluid-glass-ui",
+      "title": "Godot Fluid Glass UI",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16474773",
+          "label": "Source",
+          "file": "GodotGlassUISource.zip",
+          "bytes": 1832,
+          "sha256": "6e0f465b2e2cee9b7361dfe849eeee00bb68326600ad83f14f2e557140259bc7",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "poison-vfx",
+      "url": "https://binbun3d.itch.io/poison-vfx",
+      "title": "Poison VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16368365",
+          "label": "Demo",
+          "file": "PoisonDemo.zip",
+          "bytes": 56788,
+          "sha256": "d56a5b8043f06f75c60ad31c6c989ed2feeb0e2d6fa954553351fda8c9755b1b",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "godot-water-shader",
+      "url": "https://binbun3d.itch.io/godot-water-shader",
+      "title": "Godot Water",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16456797",
+          "label": "duck.zip",
+          "file": "duck.zip",
+          "bytes": 273159,
+          "sha256": "6fa547f46201dca52fd35ff6149a37504beaa0c13b3588b25c4ea78b5f01a2a2",
+          "kind": "download"
+        },
+        {
+          "upload_id": "16626406",
+          "label": "Source Code",
+          "file": "GodotWaterSource.zip",
+          "bytes": 5096,
+          "sha256": "872fe729642546f52056a8665080962270c1de6dff04f4e79bfad5169a16014a",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "muzzle-flash-vfx",
+      "url": "https://binbun3d.itch.io/muzzle-flash-vfx",
+      "title": "Muzzle Flash VFX - Godot 3D",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16972133",
+          "label": "Muzzle Flash VFX",
+          "file": "MuzzleFlashVFX.zip",
+          "bytes": 1875967,
+          "sha256": "58349d3f578caa5e9723b21b2ccf30f07a7913b9c3c2d47891cac722b942ca31",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "godot-grass",
+      "url": "https://binbun3d.itch.io/godot-grass",
+      "title": "Godot Grass Shader",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16399457",
+          "label": "Source Code",
+          "file": "SourceCode.zip",
+          "bytes": 776818,
+          "sha256": "49603c3da773708108c2bbd8937c4caff0447c9a3d775ffd75d65dba3517f060",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "impact-vfx",
+      "url": "https://binbun3d.itch.io/impact-vfx",
+      "title": "Impact VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16217830",
+          "label": "Demo",
+          "file": "ImpactVFXDemo.zip",
+          "bytes": 341915,
+          "sha256": "be3d67d93fa005cd6cd32eb6463b8adf8c320103d40fbe57be84d3774fb17756",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "godot-ultimate-toon-shader",
+      "url": "https://binbun3d.itch.io/godot-ultimate-toon-shader",
+      "title": "Godot Ultimate Toon Shader",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "17329527",
+          "label": "Source Code",
+          "file": "SourceCode.zip",
+          "bytes": 1808,
+          "sha256": "5a4b56e6b83e400ac5273d8477264df2ee97828f425c708b58b45528f71cf7d4",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "godot-skies",
+      "url": "https://binbun3d.itch.io/godot-skies",
+      "title": "Godot Skies",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "18798735",
+          "label": "Source Code",
+          "file": "SourceCode.zip",
+          "bytes": 6086,
+          "sha256": "2550d3abe6be08c9c0dd55a424ce1dd96d463f512e6567916a824630136a3895",
+          "kind": "download"
+        }
+      ]
+    },
+    {
+      "slug": "fire",
+      "url": "https://binbun3d.itch.io/fire",
+      "title": "Fire VFX - Godot 3D",
+      "price_usd": 4.49,
+      "pay_what_you_want": false,
+      "free": false,
+      "files": [
+        {
+          "upload_id": "16165599",
+          "label": "Demo",
+          "file": "FireVFX_Demo.zip",
+          "bytes": 17636,
+          "sha256": "3dcb1dfe055cf1d3266f4e0c150fca93fc7e62112c9665f297fa79a63c8ad536",
+          "kind": "page"
+        }
+      ]
+    },
+    {
+      "slug": "godot-modular-transitions",
+      "url": "https://binbun3d.itch.io/godot-modular-transitions",
+      "title": "Godot Modular Transitions",
+      "price_usd": 0.0,
+      "pay_what_you_want": true,
+      "free": true,
+      "files": [
+        {
+          "upload_id": "16474980",
+          "label": "Source Code",
+          "file": "SourceCode.zip",
+          "bytes": 1254,
+          "sha256": "ca6cb88ab4dfe088fadc4cd9e8f3b475cf03ebc861b34c01b7eeab5f9feb3dc0",
+          "kind": "download"
+        }
+      ]
+    }
+  ]
+}

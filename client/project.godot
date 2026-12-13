@@ -1,0 +1,38 @@
+; g3e-client: views and checks every g3e effect. Effects are NOT in this project: they come as resource packs from
+; the g3e-collections releases (index.json + g3e-<source>-<platform>.pck), mounted at runtime by scripts/data.gd.
+; Hand-edited by agents: keep config_version=5 and the [autoload] AgentHarness entry (gdh runs it).
+; No class_name anywhere: a mounted pack carries its own global class cache.
+
+config_version=5
+
+[application]
+
+config/name="g3e client"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+AgentHarness="*res://addons/agent_harness/harness.gd"
+G3EData="*res://scripts/data.gd"
+
+[debug]
+
+settings/gdscript/always_track_call_stacks=true
+settings/gdscript/always_track_local_variables=true
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+
+; GOE's renderer: what the phone shows is what GOE gets.
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

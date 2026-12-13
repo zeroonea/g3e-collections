@@ -1,0 +1,289 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/script/VFXPillarBB.gd" id="1_qllwo"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/shader/ground_area.gdshader" id="1_vluxs"]
+[ext_resource type="Shader" path="res://g3e/binbun3d/retro_magic_fx/assets/BinbunVFX_Vol2/RetroMagicFX/shader/pillar.gdshader" id="2_ihqu6"]
+[ext_resource type="Script" path="res://g3e/binbun3d/_common/assets/BinbunVFX_Vol2/shared/script/VFXOmniLightBB.gd" id="3_udl8e"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bw1m6"]
+seed = 1
+frequency = 0.03
+fractal_type = 2
+fractal_octaves = 1
+fractal_weighted_strength = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_udl8e"]
+width = 96
+height = 96
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_bw1m6")
+seamless = true
+seamless_blend_skirt = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h83c1"]
+render_priority = 0
+shader = ExtResource("1_vluxs")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(0.8, 0.8)
+shader_parameter/pixel_mult = 3.0
+shader_parameter/pattern_frequency = 70.0
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_85c6a"]
+size = Vector2(4, 4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vluxs"]
+render_priority = 0
+shader = ExtResource("2_ihqu6")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_udl8e")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0, 0.2)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(0.8, 0.8)
+shader_parameter/effect_scale_mult = Vector2(1, 1)
+shader_parameter/pixel_mult = 3.0
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ihqu6"]
+top_radius = 0.75
+bottom_radius = 0.75
+radial_segments = 4
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ihqu6"]
+render_priority = 0
+shader = ExtResource("2_ihqu6")
+shader_parameter/primary_color = Color(1, 0.8509804, 0.5254902, 1)
+shader_parameter/secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+shader_parameter/tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+shader_parameter/emission = 2.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_udl8e")
+shader_parameter/noise_scale = Vector2(1, 1)
+shader_parameter/noise_scroll = Vector2(0, 0.2)
+shader_parameter/noise_shape = 1.0
+shader_parameter/pixel_scale = 16
+shader_parameter/effect_scale = Vector2(0.8, 0.8)
+shader_parameter/effect_scale_mult = Vector2(2, 0.75)
+shader_parameter/pixel_mult = 3.0
+shader_parameter/open_amount = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_udl8e"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.4
+radial_segments = 6
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="Animation" id="Animation_udl8e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GroundArea:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar1:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pillar2:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_1mnmr"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GroundArea:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6333332),
+"transitions": PackedFloat32Array(3, 0.5),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar1:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6333332),
+"transitions": PackedFloat32Array(0.5, 0.2),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pillar2:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qllwo"]
+resource_name = "main"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GroundArea:material_override:shader_parameter/open_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8000001),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pillar1:material_override:shader_parameter/open_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.8000001),
+"transitions": PackedFloat32Array(0.2, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pillar2:material_override:shader_parameter/open_amount")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.8000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VFXOmniLightBB:light_mult")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8000001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1mnmr"]
+_data = {
+&"RESET": SubResource("Animation_udl8e"),
+&"close": SubResource("Animation_1mnmr"),
+&"main": SubResource("Animation_qllwo")
+}
+
+[node name="PillarVFX_01" type="Node3D" unique_id=979442184]
+script = ExtResource("1_qllwo")
+primary_color = Color(1, 0.8509804, 0.5254902, 1)
+secondary_color = Color(0.79607844, 0.30588236, 0, 1)
+tertiary_color = Color(0.8745098, 0.17254902, 0, 1)
+emission = 2.0
+light_color = Color(1, 0.8509804, 0.5254902, 1)
+noise_texture = SubResource("NoiseTexture2D_udl8e")
+effect_scale = Vector2(0.8, 0.8)
+
+[node name="GroundArea" type="MeshInstance3D" parent="." unique_id=820610904]
+cast_shadow = 0
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.02, 0)
+material_override = SubResource("ShaderMaterial_h83c1")
+mesh = SubResource("PlaneMesh_85c6a")
+
+[node name="Pillar1" type="MeshInstance3D" parent="." unique_id=1581457194]
+cast_shadow = 0
+transform = Transform3D(0.56568545, 0, 0.56568545, 0, 1, 0, -0.56568545, 0, 0.56568545, 0, 1, 0)
+material_override = SubResource("ShaderMaterial_vluxs")
+mesh = SubResource("CylinderMesh_ihqu6")
+
+[node name="Pillar2" type="MeshInstance3D" parent="." unique_id=1433756715]
+cast_shadow = 0
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0.7, 0)
+material_override = SubResource("ShaderMaterial_ihqu6")
+mesh = SubResource("CylinderMesh_udl8e")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=832996593]
+
+[node name="VFXOmniLightBB" type="OmniLight3D" parent="." unique_id=1051079015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(1, 0.8509804, 0.5254902, 1)
+light_energy = 5.0
+omni_attenuation = 2.0
+script = ExtResource("3_udl8e")
+metadata/_custom_type_script = "uid://bwmucxp58uvvt"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=732341479]
+libraries/ = SubResource("AnimationLibrary_1mnmr")
