@@ -2,6 +2,7 @@
 # g3e CI: the macOS runner on the Mac mini (same setup as GOE's tools/ci-runner/mac-setup.sh, its own runner folder).
 #   bash ci/runner/mac-setup.sh                                        # tools, Android SDK / NDK, Godot, runner files
 #   bash ci/runner/mac-setup.sh register zeroonea/g3e-collections      # register g3e-mac-1 (token from gh) + LaunchAgent
+#   bash ci/runner/mac-setup.sh register zeroonea/g3e-collections <<< "$TOKEN"   # same, with a registration token
 # The workflows run on it when the repo variable G3E_RUNNER is `g3e-macos` (unset = GitHub's ubuntu-24.04).
 set -euo pipefail
 GODOT_VERSION="${GODOT_VERSION:-4.7.2}"
@@ -12,7 +13,9 @@ SDK="$HOME/Library/Android/sdk"
 
 if [ "${1:-}" = register ]; then
   repo="$2"
-  tok=$(gh api -X POST "repos/$repo/actions/runners/registration-token" -q .token)
+  # token on stdin (`... register OWNER/REPO <<< "$TOKEN"`), else from this Mac's gh login
+  if [ ! -t 0 ]; then read -r tok || true; fi
+  [ -n "${tok:-}" ] || tok=$(gh api -X POST "repos/$repo/actions/runners/registration-token" -q .token)
   [ -n "$tok" ] || { echo "no registration token"; exit 1; }
   cd "$RUNNER"
   if [ -f .runner ]; then { ./svc.sh stop; ./svc.sh uninstall; } >/dev/null 2>&1 || true; rm -f .runner .credentials .credentials_rsaparams .service; fi
