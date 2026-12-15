@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://vq82vcu73lfj"
+path="res://.godot/imported/VFX_Frost_Burst.efkefc-be2d8927812818d563929d454e19d5fa.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Frost_Burst.efkefc"
+dest_files=["res://.godot/imported/VFX_Frost_Burst.efkefc-be2d8927812818d563929d454e19d5fa.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

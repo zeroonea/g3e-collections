@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bi61m0bpdo8rf"
+path="res://.godot/imported/VFX_Dark_Burst.efkefc-b7e8d21b0a0a89c23e1a25754b841f3b.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Dark_Burst.efkefc"
+dest_files=["res://.godot/imported/VFX_Dark_Burst.efkefc-b7e8d21b0a0a89c23e1a25754b841f3b.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

@@ -1,0 +1,13 @@
+; EffekseerForGodot4 1.80.5.1 (MIT, https://github.com/effekseer/EffekseerForGodot4, release zip sha256
+; 1a4987f748156b4707659e9b96b9e28dad42614e2862dc63ec0da8408e089cb6): the runtime g3e-client needs for the `goe`
+; source's Effekseer effects. Android arm64 (phones) + x86_64 (emulators), desktops for local runs and the CI import.
+[configuration]
+entry_symbol = "effekseer_library_init"
+compatibility_minimum = 4.2
+
+[libraries]
+windows.x86_64 = "res://addons/effekseer/bin/windows/libeffekseer.x86_64.dll"
+linux.x86_64 = "res://addons/effekseer/bin/linux/libeffekseer.x86_64.so"
+macos = "res://addons/effekseer/bin/macos/libeffekseer.framework"
+android.arm64 = "res://addons/effekseer/bin/android/libeffekseer.arm64.so"
+android.x86_64 = "res://addons/effekseer/bin/android/libeffekseer.x86_64.so"

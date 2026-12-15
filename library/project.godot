@@ -24,3 +24,8 @@ textures/vram_compression/import_s3tc_bptc=true
 ; scenes stay text in the packs: their res:// paths resolve in any project (binary scenes refer by uid, and a mounted
 ; pack never registers its uids)
 export/convert_text_resources_to_binary=false
+
+[editor_plugins]
+
+; Effekseer importer: res://g3e/goe/**/*.efkefc become EffekseerEffect resources in the packs (source goe).
+enabled=PackedStringArray("res://addons/effekseer/plugin.cfg")

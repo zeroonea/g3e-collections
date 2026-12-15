@@ -1,0 +1,38 @@
+{
+ "source": "repo:zeroonea/mygoe",
+ "author": "GOE",
+ "url": "https://github.com/zeroonea/mygoe",
+ "fetched": "2026-12-15",
+ "commit": "a13d32f3e8c92cd64962040039ef47fc4eec98f2",
+ "license": "the effects: GOE's own work; textures from the effekseer-vfx skill (MIT, github.com/kanaworksai-hue/effekseer-vfx-skill); runtime EffekseerForGodot4 (MIT)",
+ "items": [
+  {
+   "file": "godot/fx/efk/VFX_Fire_Bolt.efkefc",
+   "recipe": "vfx/src/VFX_Fire_Bolt.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Fire_Burst.efkefc",
+   "recipe": "vfx/src/VFX_Fire_Burst.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Frost_Bolt.efkefc",
+   "recipe": "vfx/src/VFX_Frost_Bolt.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Frost_Burst.efkefc",
+   "recipe": "vfx/src/VFX_Frost_Burst.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Dark_Orb.efkefc",
+   "recipe": "vfx/src/VFX_Dark_Orb.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Dark_Burst.efkefc",
+   "recipe": "vfx/src/VFX_Dark_Burst.py"
+  },
+  {
+   "file": "godot/fx/efk/VFX_Sword_Slash.efkefc",
+   "recipe": "vfx/src/VFX_Sword_Slash.py"
+  }
+ ]
+}

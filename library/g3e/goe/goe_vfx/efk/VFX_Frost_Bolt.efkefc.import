@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://cg7y6oieexucq"
+path="res://.godot/imported/VFX_Frost_Bolt.efkefc-1571f438c1fada41e4a8b2c1f8ad750b.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Frost_Bolt.efkefc"
+dest_files=["res://.godot/imported/VFX_Frost_Bolt.efkefc-1571f438c1fada41e4a8b2c1f8ad750b.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bqxolsvdsx8yp"
+path="res://.godot/imported/VFX_Sword_Slash.efkefc-3620ae9fb24678349f03aa4228265a34.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Sword_Slash.efkefc"
+dest_files=["res://.godot/imported/VFX_Sword_Slash.efkefc-3620ae9fb24678349f03aa4228265a34.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

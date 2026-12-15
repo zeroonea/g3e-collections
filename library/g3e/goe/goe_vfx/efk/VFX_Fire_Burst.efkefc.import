@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bpdrfig252mq1"
+path="res://.godot/imported/VFX_Fire_Burst.efkefc-337b3bbd7673215e65933cf38da8c6b4.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Fire_Burst.efkefc"
+dest_files=["res://.godot/imported/VFX_Fire_Burst.efkefc-337b3bbd7673215e65933cf38da8c6b4.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

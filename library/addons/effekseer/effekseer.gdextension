@@ -1,0 +1,11 @@
+; EffekseerForGodot4 1.80.5.1 (MIT, https://github.com/effekseer/EffekseerForGodot4, release zip sha256
+; 1a4987f748156b4707659e9b96b9e28dad42614e2862dc63ec0da8408e089cb6). In the g3e LIBRARY (the packer) only the desktops
+; that import `.efkefc` files for the packs: CI macOS, Windows, Linux x64 (no Linux arm64 build exists upstream).
+[configuration]
+entry_symbol = "effekseer_library_init"
+compatibility_minimum = 4.2
+
+[libraries]
+windows.x86_64 = "res://addons/effekseer/bin/windows/libeffekseer.x86_64.dll"
+linux.x86_64 = "res://addons/effekseer/bin/linux/libeffekseer.x86_64.so"
+macos = "res://addons/effekseer/bin/macos/libeffekseer.framework"

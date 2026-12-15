@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://g3e/goe/_common/efk_fx.gd" id="1"]
+[ext_resource type="Resource" path="res://g3e/goe/goe_vfx/efk/VFX_Dark_Burst.efkefc" id="2"]
+
+[node name="VFX_Dark_Burst" type="Node3D"]
+script = ExtResource("1")
+effect = ExtResource("2")
+extent = Vector3(3.2, 2.6, 3.2)
+turn = true

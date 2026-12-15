@@ -36,3 +36,10 @@ window/handheld/orientation=4
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+
+[effekseer]
+
+; Effekseer runtime (source goe, GOE T682): manager pools sized for the stress button (x30 effects of ~50 particles).
+instance_max_count=3000
+square_max_count=12000
+draw_max_count=256

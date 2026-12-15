@@ -53,5 +53,6 @@ Effects are driven through one driver (`client/runtime/g3e_driver.gd`): `prepare
 | `binbun3d`: 34 itch.io packs by **Binbun** (free tiers + free demos of paid packs) | CC0 (each pack's page / `license.txt`) | https://binbun3d.itch.io, support: https://bun3d.com |
 | `fcidade`: Toon VFX for Godot (free version: 3 effects) by **Francisco Cidade** | CC0 | https://fcidade.itch.io/toon-vfx-godot |
 | `squigglyfish`: Godot 4 Elemental Spells VFX + SFX free sampler (6 effects with sounds) by **SquigglyFish** | CC0 | https://squigglyfish.itch.io/godot-elemental-spells-vfx-sfx-sampler |
+| `goe`: GOE's **Effekseer** effects (7: fire / frost / dark bolt + burst, sword slash; mobile cuts made with the effekseer-vfx skill, GOE T682). Built by the harness tool `godot-3d-effects/tools/goe_source.py` from `mygoe/godot/fx/efk` (no fetch / normalize); each scene is a wrapper (`_common/efk_fx.gd`, vendor driver play / stop / finished / tint) that makes its `EffekseerEmitter3D` at runtime: `library/addons/effekseer` imports the `.efkefc` files for the packs, `client/addons/effekseer` plays them (a client without it shows nothing for this source) | own work; textures from the effekseer-vfx skill (MIT); runtime EffekseerForGodot4 (MIT) | https://github.com/zeroonea/mygoe/tree/main/vfx |
 
 Each effect keeps its source's licence. Credit the original authors where you can.

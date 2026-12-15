@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://dmbrvotdsqpou"
+path="res://.godot/imported/VFX_Fire_Bolt.efkefc-1364c7d2f0ff2933bc83faae33b19af7.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Fire_Bolt.efkefc"
+dest_files=["res://.godot/imported/VFX_Fire_Bolt.efkefc-1364c7d2f0ff2933bc83faae33b19af7.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

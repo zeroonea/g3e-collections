@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://dt2dkspm6h7oy"
+path="res://.godot/imported/VFX_Dark_Orb.efkefc-bda408f86dc587f67696147ee4787dda.res"
+
+[deps]
+
+source_file="res://g3e/goe/goe_vfx/efk/VFX_Dark_Orb.efkefc"
+dest_files=["res://.godot/imported/VFX_Dark_Orb.efkefc-bda408f86dc587f67696147ee4787dda.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true
