@@ -12,6 +12,7 @@ var search: LineEdit
 var scroll: ScrollContainer
 var items: VBoxContainer
 var status: Label
+var src_box: VBoxContainer
 var bar: ProgressBar
 var bar_label: Label
 var shown: Array = []
@@ -53,6 +54,9 @@ func _ready() -> void:
 	reload.custom_minimum_size = Vector2(0, 52)
 	reload.pressed.connect(func() -> void: G3EData.load_all(true))
 	head.add_child(reload)
+	# the index's sources: nothing is downloaded until the user taps Download on one
+	src_box = VBoxContainer.new()
+	col.add_child(src_box)
 	var prog := HBoxContainer.new()
 	col.add_child(prog)
 	bar = ProgressBar.new()
@@ -105,6 +109,7 @@ func _on_progress(label: String, done: int, total: int) -> void:
 
 func _on_loaded() -> void:
 	(bar.get_parent() as Control).visible = false
+	_fill_sources()
 	src_pick.clear()
 	src_pick.add_item("all authors / sources")
 	for s in G3EData.sources:
@@ -120,6 +125,40 @@ func _on_loaded() -> void:
 			kind_pick.add_item(G3EData.kind_label(k))
 			kind_pick.set_item_metadata(kind_pick.item_count - 1, k)
 	_fill_packs()
+
+
+## One row per source of the index: id, effects, pack size and its state; a button downloads (or updates) it.
+func _fill_sources() -> void:
+	for c in src_box.get_children():
+		c.queue_free()
+	for s in G3EData.index.get("sources", []):
+		var id := str(s["id"])
+		var state := G3EData.source_state(s)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		var l := Label.new()
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.clip_text = true
+		var size_txt := String.humanize_size(G3EData.pack_size(s))
+		l.text = "%s   %d effects · %s" % [id, int(s.get("effects", 0)), size_txt]
+		row.add_child(l)
+		if state == "loaded":
+			l.add_theme_color_override("font_color", Color(0.55, 0.85, 0.6))
+			l.text += " · downloaded"
+		else:
+			var b := Button.new()
+			b.text = ("Update " if state == "update" else "Download ") + size_txt
+			b.custom_minimum_size = Vector2(0, 46)
+			b.focus_mode = Control.FOCUS_NONE
+			b.pressed.connect(func() -> void:
+				for x in src_box.get_children():
+					for y in x.get_children():
+						if y is Button:
+							(y as Button).disabled = true
+				b.text = "Downloading ..."
+				G3EData.load_source(id))
+			row.add_child(b)
+		src_box.add_child(row)
 
 
 func _selected_source() -> String:

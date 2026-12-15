@@ -40,6 +40,21 @@ var bar: HFlowContainer
 var _touches := {}
 var _pending := ""  # scene path loading on a worker thread
 var _pinch := 0.0
+# Cost button: this effect alone = frames with the effect playing minus frames of the bare scene
+var _cost_phase := ""  # "" idle | "fx" | "base"
+var _cost_skip := 0
+var _cost_n := 0
+var _cost_until := 0
+var _cost_copies := 1
+var _cost_dsum := 0.0
+var _cost_psum := 0.0
+var _cost_dmax := 0.0
+var _cost_pmax := 0.0
+var _fx_dpeak := 0.0
+var _fx_ppeak := 0.0
+var _fx_davg := 0.0
+var _fx_pavg := 0.0
+var _cost_text := ""
 
 
 func _ready() -> void:
@@ -122,6 +137,7 @@ func show_list(l: Array, i: int) -> void:
 
 
 func hide_viewer() -> void:
+	_cost_phase = ""
 	if stage:
 		stage.queue_free()
 		stage = null
@@ -142,6 +158,8 @@ func _load() -> void:
 	if e.is_empty():
 		return
 	# scenes load on a worker thread; _process shows the progress and builds the stage when it is in
+	_cost_phase = ""
+	_cost_text = ""
 	_pending = str(e["scene"])
 	ResourceLoader.load_threaded_request(_pending)
 	title.text = "%s   loading ..." % str(e["id"]).split(".", true, 1)[1]
@@ -198,6 +216,8 @@ func _build(e: Dictionary, ps: PackedScene) -> void:
 	var h := get_node_or_null("/root/AgentHarness")
 	if h:
 		h.event("g3e_show", {"id": e["id"], "stage": stage_name, "bounds": str(stage.get("bounds"))})
+	if G3EData.arg("cost") != "":  # --cost=1: measure right away (automation)
+		_cost_start()
 
 
 func _frame() -> void:
@@ -274,6 +294,7 @@ func _buttons() -> void:
 	_btn("Stress ×%d" % STRESS[stress_i], func() -> void:
 		stress_i = (stress_i + 1) % STRESS.size()
 		_load())
+	_btn("Cost", _cost_start)
 	for a in stage.call("actions"):
 		var act: Callable = a[1]
 		_btn(str(a[0]), func() -> void:
@@ -302,9 +323,87 @@ func _process(_dt: float) -> void:
 		return
 	if _pending != "":
 		_poll_load()
-	perf.text = "%d fps\n%d draw calls\n%s tris" % [Engine.get_frames_per_second(),
+	if _cost_phase != "":
+		_cost_step()
+	perf.text = "%d fps\n%d draw calls\n%s tris\n(whole frame)" % [Engine.get_frames_per_second(),
 		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
-		String.humanize_size(int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))).trim_suffix("B")]
+		_tris(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))]
+	if _cost_phase != "":
+		perf.text += "\nmeasuring (%s) ..." % ("effect" if _cost_phase == "fx" else "bare scene")
+	elif _cost_text != "":
+		perf.text += "\n" + _cost_text
+
+
+func _tris(n: float) -> String:
+	return String.humanize_size(int(n)).trim_suffix("B")
+
+
+## Cost: the effect alone. Plays it (at real speed) and keeps the frame's peak / average, then stops it (stage process
+## off, so nothing respawns) and averages the bare scene; the difference per copy is what the effect costs.
+## Only what the camera sees is counted: keep the effect in view.
+func _cost_start() -> void:
+	if stage == null or _cost_phase != "":
+		return
+	_cost_text = ""
+	_cost_copies = maxi(STRESS[stress_i], 1)
+	Engine.time_scale = 1.0
+	stage.call("restart")
+	if STRESS[stress_i] > 0:
+		stage.call("stress", STRESS[stress_i])
+	_cost_phase = "fx"
+	_cost_until = Time.get_ticks_msec() + int(clampf(float(stage.call("duration")), 1.0, 4.0) * 1000.0)
+	_cost_reset()
+
+
+func _cost_reset() -> void:
+	_cost_skip = 3  # the monitors lag a frame behind a change
+	_cost_n = 0
+	_cost_dsum = 0.0
+	_cost_psum = 0.0
+	_cost_dmax = 0.0
+	_cost_pmax = 0.0
+
+
+func _cost_step() -> void:
+	if _cost_skip > 0:
+		_cost_skip -= 1
+		return
+	var d := float(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+	var p := float(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+	_cost_n += 1
+	_cost_dsum += d
+	_cost_psum += p
+	_cost_dmax = maxf(_cost_dmax, d)
+	_cost_pmax = maxf(_cost_pmax, p)
+	if _cost_phase == "fx":
+		if Time.get_ticks_msec() < _cost_until:
+			return
+		_fx_dpeak = _cost_dmax
+		_fx_ppeak = _cost_pmax
+		_fx_davg = _cost_dsum / _cost_n
+		_fx_pavg = _cost_psum / _cost_n
+		stage.set_process(false)
+		stage.call("clear_fx")
+		_cost_phase = "base"
+		_cost_reset()
+	elif _cost_n >= 12:
+		var bd := _cost_dsum / _cost_n
+		var bp := _cost_psum / _cost_n
+		var c := float(_cost_copies)
+		_cost_text = "this effect only%s:\npeak +%.1f draws, +%s tris\navg +%.1f draws, +%s tris\n(bare scene %d draws)" % [
+			" per copy (x%d)" % _cost_copies if _cost_copies > 1 else "",
+			maxf(_fx_dpeak - bd, 0.0) / c, _tris(maxf(_fx_ppeak - bp, 0.0) / c),
+			maxf(_fx_davg - bd, 0.0) / c, _tris(maxf(_fx_pavg - bp, 0.0) / c), int(bd)]
+		_cost_phase = ""
+		print("g3e cost: ", _cost_text.replace("\n", " | "))
+		var h := get_node_or_null("/root/AgentHarness")
+		if h:
+			h.event("g3e_cost", {"id": current().get("id", ""), "text": _cost_text})
+		stage.set_process(true)
+		stage.call("restart")
+		if STRESS[stress_i] > 0:
+			stage.call("stress", STRESS[stress_i])
+		Engine.time_scale = 0.0 if paused else SPEEDS[speed_i]
 
 
 # ---- orbit camera ------------------------------------------------------------------------------------------------

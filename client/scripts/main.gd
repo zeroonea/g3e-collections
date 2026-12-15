@@ -1,6 +1,7 @@
 extends Node
 ## g3e-client root: the browser (list) and the viewer (one effect on its stage).
-## Flags (after `--`, or env G3E_ARGS): --index=<url|path>, --open=<effect id>, --tour=<seconds per effect>
+## Flags (after `--`, or env G3E_ARGS): --index=<url|path>, --open=<effect id>, --tour=<seconds per effect>,
+## --sources=<id,id | all> (download these sources at start; otherwise only the index + packs already on the device)
 ## (walks every effect: a smoke test that each scene loads and plays on its stage; harness events g3e_show).
 
 const Viewer := preload("res://scripts/viewer.gd")
@@ -10,6 +11,7 @@ var viewer: Node3D
 var browser: Control
 var tour := 0.0
 var _tour_t := 0.0
+var _auto_done := false
 
 
 func _ready() -> void:
@@ -44,13 +46,17 @@ func _arg(name: String) -> String:
 
 
 func _on_loaded() -> void:
+	if _auto_done:
+		return
 	var open := _arg("open")
 	tour = float(_arg("tour")) if _arg("tour") != "" else 0.0
-	if tour > 0.0:
+	if tour > 0.0 and not G3EData.effects.is_empty():
+		_auto_done = true
 		_show(G3EData.effects.duplicate(), 0)
 	elif open != "":
 		for i in G3EData.effects.size():
 			if G3EData.effects[i]["id"] == open:
+				_auto_done = true
 				_show(G3EData.effects.duplicate(), i)
 
 
